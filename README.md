@@ -62,19 +62,7 @@
 
 <br/>
 
-<!-- Standalone Chitauri Scepter Relic Showcase -->
-<a href="https://github.com/Shivaji0607s?tab=repositories">
-  <img src="assets/loki-chitauri-scepter.svg" width="220" alt="Loki Chitauri Scepter Relic"/>
-</a>
-
 <br/>
-
-<!-- Contribution Graph Snake (Platane/snk) -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shivaji0607s/Shivaji0607s/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Shivaji0607s/Shivaji0607s/output/github-contribution-grid-snake.svg" />
-  <img alt="Loki Serpent Contribution Graph Snake" src="https://raw.githubusercontent.com/Shivaji0607s/Shivaji0607s/output/github-contribution-grid-snake-dark.svg" width="100%" />
-</picture>
 
 <br/><br/>
 
