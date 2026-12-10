@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 84" width="1200" height="84">
+  <defs>
+    
+    <style>
+      .smoke-a-footer {
+        animation: smokeDriftA-footer 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-b-footer {
+        animation: smokeDriftB-footer 8.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-c-footer {
+        animation: smokeDriftC-footer 14s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-lit-footer {
+        animation: smokeIlluminate-footer 5.6s infinite 0.5s;
+      }
+      .bolt-main-footer {
+        animation: boltStrikeMain-footer 5.6s infinite 0.5s;
+      }
+      .bolt-sec-footer {
+        animation: boltStrikeSec-footer 5.6s infinite 0.5s;
+      }
+      .border-pulse-footer {
+        animation: borderFlash-footer 5.6s infinite 0.5s;
+      }
+
+      @keyframes smokeDriftA-footer {
+        0%   { transform: translate(-25px, 6px) scale(0.95); opacity: 0.22; }
+        50%  { transform: translate(35px, -10px) scale(1.08); opacity: 0.48; }
+        100% { transform: translate(-25px, 6px) scale(0.95); opacity: 0.22; }
+      }
+      @keyframes smokeDriftB-footer {
+        0%   { transform: translate(30px, 8px) scale(1.04); opacity: 0.18; }
+        50%  { transform: translate(-35px, -12px) scale(0.94); opacity: 0.45; }
+        100% { transform: translate(30px, 8px) scale(1.04); opacity: 0.18; }
+      }
+      @keyframes smokeDriftC-footer {
+        0%   { transform: translate(-15px, -4px) scale(1.0); opacity: 0.15; }
+        50%  { transform: translate(25px, 8px) scale(1.12); opacity: 0.36; }
+        100% { transform: translate(-15px, -4px) scale(1.0); opacity: 0.15; }
+      }
+      @keyframes smokeIlluminate-footer {
+        0%, 10%, 18%, 54%, 62%, 100% { opacity: 0.16; }
+        3%   { opacity: 0.88; }
+        6%   { opacity: 0.28; }
+        12%  { opacity: 0.95; }
+        15%  { opacity: 0.32; }
+        57%  { opacity: 0.78; }
+        60%  { opacity: 0.25; }
+      }
+      @keyframes boltStrikeMain-footer {
+        0%, 10%, 17%, 100% { opacity: 0; }
+        2%   { opacity: 1; }
+        5%   { opacity: 0.2; }
+        11%  { opacity: 1; }
+        14%  { opacity: 0.35; }
+      }
+      @keyframes boltStrikeSec-footer {
+        0%, 53%, 63%, 100% { opacity: 0; }
+        56%  { opacity: 0.95; }
+        58%  { opacity: 0.25; }
+        60%  { opacity: 0.85; }
+      }
+      @keyframes borderFlash-footer {
+        0%, 10%, 18%, 54%, 62%, 100% { stroke-opacity: 0.45; }
+        3%, 12% { stroke-opacity: 1; }
+        57%     { stroke-opacity: 0.9; }
+      }
+    </style>
+
+    <clipPath id="clip-footer">
+      <rect width="1200" height="84" rx="14"/>
+    </clipPath>
+
+    <filter id="smokeBlur-footer" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" values="0.014 0.028;0.020 0.038;0.014 0.028" dur="12s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="12"/>
+    </filter>
+
+    <filter id="boltGlow-footer" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur1"/>
+      <feGaussianBlur stdDeviation="9" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="smokeEmerald-footer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#065f46" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="smokeGold-footer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#92400e" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="smokeMist-footer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#14532d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flashGlow-footer" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+    
+    <clipPath id="clip-footer-rect">
+      <rect width="1200" height="84" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-footer-rect)">
+    <rect width="1200" height="84" rx="12" fill="#07120e"/>
+    <rect class="smoke-lit-footer" width="1200" height="84" fill="url(#flashGlow-footer)"/>
+
+    <!-- Footer smoke layers -->
+    <g filter="url(#smokeBlur-footer)" class="smoke-a-footer">
+      <ellipse cx="220" cy="48" rx="220" ry="42" fill="url(#smokeEmerald-footer)"/>
+      <ellipse cx="980" cy="48" rx="220" ry="42" fill="url(#smokeGold-footer)"/>
+    </g>
+    <g filter="url(#smokeBlur-footer)" class="smoke-b-footer">
+      <ellipse cx="600" cy="52" rx="280" ry="40" fill="url(#smokeMist-footer)"/>
+    </g>
+
+    <!-- Symmetric Left & Right Footer Lightning Bolts -->
+    <g class="bolt-main-footer" filter="url(#boltGlow-footer)">
+      <polyline fill="none" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+        points="40,42 105,18 148,58 215,22 275,54 335,34"/>
+      <polyline fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"
+        points="148,58 182,74 225,68"/>
+      <polyline fill="none" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+        points="1160,42 1095,18 1052,58 985,22 925,54 865,34"/>
+      <polyline fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"
+        points="1052,58 1018,74 975,68"/>
+    </g>
+    <g class="bolt-sec-footer" filter="url(#boltGlow-footer)">
+      <polyline fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"
+        points="65,62 135,28 195,62 295,24"/>
+      <polyline fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"
+        points="1135,62 1065,28 1005,62 905,24"/>
+    </g>
+
+    <text x="600" y="36" text-anchor="middle" fill="#34d399" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="15" font-weight="700" letter-spacing="2">
+      SHIVAJI SHARMA  ✦  ASPIRING DATA SCIENTIST
+    </text>
+    <text x="600" y="61" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13">
+      Every timeline leads to structured insights.
+    </text>
+  </g>
+  <rect class="border-pulse-footer" width="1200" height="84" rx="12" fill="none" stroke="#14532d" stroke-width="1.5"/>
+</svg>

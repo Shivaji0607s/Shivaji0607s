@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 56" width="1200" height="56">
+  <defs>
+    
+    <style>
+      .smoke-a-ch4 {
+        animation: smokeDriftA-ch4 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-b-ch4 {
+        animation: smokeDriftB-ch4 8.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-c-ch4 {
+        animation: smokeDriftC-ch4 14s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-lit-ch4 {
+        animation: smokeIlluminate-ch4 6.8s infinite 1.6s;
+      }
+      .bolt-main-ch4 {
+        animation: boltStrikeMain-ch4 6.8s infinite 1.6s;
+      }
+      .bolt-sec-ch4 {
+        animation: boltStrikeSec-ch4 6.8s infinite 1.6s;
+      }
+      .border-pulse-ch4 {
+        animation: borderFlash-ch4 6.8s infinite 1.6s;
+      }
+
+      @keyframes smokeDriftA-ch4 {
+        0%   { transform: translate(-25px, 6px) scale(0.95); opacity: 0.22; }
+        50%  { transform: translate(35px, -10px) scale(1.08); opacity: 0.48; }
+        100% { transform: translate(-25px, 6px) scale(0.95); opacity: 0.22; }
+      }
+      @keyframes smokeDriftB-ch4 {
+        0%   { transform: translate(30px, 8px) scale(1.04); opacity: 0.18; }
+        50%  { transform: translate(-35px, -12px) scale(0.94); opacity: 0.45; }
+        100% { transform: translate(30px, 8px) scale(1.04); opacity: 0.18; }
+      }
+      @keyframes smokeDriftC-ch4 {
+        0%   { transform: translate(-15px, -4px) scale(1.0); opacity: 0.15; }
+        50%  { transform: translate(25px, 8px) scale(1.12); opacity: 0.36; }
+        100% { transform: translate(-15px, -4px) scale(1.0); opacity: 0.15; }
+      }
+      @keyframes smokeIlluminate-ch4 {
+        0%, 10%, 18%, 54%, 62%, 100% { opacity: 0.16; }
+        3%   { opacity: 0.88; }
+        6%   { opacity: 0.28; }
+        12%  { opacity: 0.95; }
+        15%  { opacity: 0.32; }
+        57%  { opacity: 0.78; }
+        60%  { opacity: 0.25; }
+      }
+      @keyframes boltStrikeMain-ch4 {
+        0%, 10%, 17%, 100% { opacity: 0; }
+        2%   { opacity: 1; }
+        5%   { opacity: 0.2; }
+        11%  { opacity: 1; }
+        14%  { opacity: 0.35; }
+      }
+      @keyframes boltStrikeSec-ch4 {
+        0%, 53%, 63%, 100% { opacity: 0; }
+        56%  { opacity: 0.95; }
+        58%  { opacity: 0.25; }
+        60%  { opacity: 0.85; }
+      }
+      @keyframes borderFlash-ch4 {
+        0%, 10%, 18%, 54%, 62%, 100% { stroke-opacity: 0.45; }
+        3%, 12% { stroke-opacity: 1; }
+        57%     { stroke-opacity: 0.9; }
+      }
+    </style>
+
+    <clipPath id="clip-ch4">
+      <rect width="1200" height="56" rx="14"/>
+    </clipPath>
+
+    <filter id="smokeBlur-ch4" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" values="0.014 0.028;0.020 0.038;0.014 0.028" dur="12s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="12"/>
+    </filter>
+
+    <filter id="boltGlow-ch4" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur1"/>
+      <feGaussianBlur stdDeviation="9" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="smokeEmerald-ch4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#065f46" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="smokeGold-ch4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#92400e" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="smokeMist-ch4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#14532d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flashGlow-ch4" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+    
+    <clipPath id="clip-rect-ch4">
+      <rect width="1200" height="56" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-rect-ch4)">
+    <rect width="1200" height="56" rx="10" fill="#07120e"/>
+    <rect class="smoke-lit-ch4" width="1200" height="56" fill="url(#flashGlow-ch4)"/>
+
+    <!-- Billowing horizontal smoke clouds -->
+    <g filter="url(#smokeBlur-ch4)" class="smoke-a-ch4">
+      <ellipse cx="300" cy="32" rx="220" ry="26" fill="url(#smokeEmerald-ch4)"/>
+      <ellipse cx="860" cy="26" rx="240" ry="28" fill="url(#smokeGold-ch4)"/>
+    </g>
+    <g filter="url(#smokeBlur-ch4)" class="smoke-b-ch4">
+      <ellipse cx="580" cy="28" rx="260" ry="26" fill="url(#smokeMist-ch4)"/>
+      <ellipse cx="1060" cy="30" rx="180" ry="24" fill="url(#smokeEmerald-ch4)"/>
+    </g>
+
+    <!-- Horizontal Lightning Bolts along the conduit line -->
+    <g class="bolt-main-ch4" filter="url(#boltGlow-ch4)">
+      <polyline fill="none" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+        points="475,28 545,14 585,40 665,16 725,38 810,22 885,34 960,18 1045,32 1155,26"/>
+      <polyline fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"
+        points="665,16 705,8 755,14"/>
+    </g>
+    <g class="bolt-sec-ch4" filter="url(#boltGlow-ch4)">
+      <polyline fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        points="510,34 595,18 650,36 740,14 820,36 910,20 1015,34 1140,24"/>
+    </g>
+
+    <polygon points="34,28 42,20 50,28 42,36" fill="#fbbf24"/>
+    <text x="66" y="33" fill="#fbbf24" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="16" font-weight="700" letter-spacing="2">
+      04 // OPEN A CHRONAL TRANSMISSION
+    </text>
+    <line x1="475" y1="28" x2="1165" y2="28" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+  <rect class="border-pulse-ch4" width="1200" height="56" rx="10" fill="none" stroke="#14532d" stroke-width="1.5"/>
+</svg>
