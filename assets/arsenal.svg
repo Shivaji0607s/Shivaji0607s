@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    
+    <style>
+      .smoke-a-arsenal {
+        animation: smokeA-arsenal 11.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-b-arsenal {
+        animation: smokeB-arsenal 9.2s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .flash-arsenal {
+        animation: flash-arsenal 6.0s infinite 0.8s;
+      }
+      .bolt-a-arsenal {
+        animation: boltA-arsenal 6.0s infinite 0.8s;
+      }
+      .bolt-b-arsenal {
+        animation: boltB-arsenal 6.0s infinite 0.8s;
+      }
+      .branch-arsenal {
+        animation: branchGlow-arsenal 6.0s infinite 0.8s;
+      }
+      .glitch-arsenal {
+        animation: glitchText-arsenal 7.5s infinite 0.8s;
+      }
+      .border-arsenal {
+        animation: borderPulse-arsenal 6.0s infinite 0.8s;
+      }
+
+      @keyframes smokeA-arsenal {
+        0%   { transform: translate(-22px, 5px) scale(0.96); opacity: 0.25; }
+        50%  { transform: translate(30px, -8px) scale(1.07); opacity: 0.48; }
+        100% { transform: translate(-22px, 5px) scale(0.96); opacity: 0.25; }
+      }
+      @keyframes smokeB-arsenal {
+        0%   { transform: translate(26px, 6px) scale(1.04); opacity: 0.20; }
+        50%  { transform: translate(-30px, -9px) scale(0.95); opacity: 0.44; }
+        100% { transform: translate(26px, 6px) scale(1.04); opacity: 0.20; }
+      }
+      @keyframes flash-arsenal {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.14; }
+        3%   { opacity: 0.85; }
+        6%   { opacity: 0.26; }
+        12%  { opacity: 0.92; }
+        58%  { opacity: 0.78; }
+      }
+      @keyframes boltA-arsenal {
+        0%, 10%, 17%, 100% { opacity: 0.18; }
+        2%   { opacity: 1; }
+        5%   { opacity: 0.24; }
+        11%  { opacity: 1; }
+        14%  { opacity: 0.40; }
+      }
+      @keyframes boltB-arsenal {
+        0%, 54%, 64%, 100% { opacity: 0.18; }
+        57%  { opacity: 0.95; }
+        60%  { opacity: 0.30; }
+      }
+      @keyframes branchGlow-arsenal {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.45; }
+        3%, 12%, 58% { opacity: 1; }
+      }
+      @keyframes glitchText-arsenal {
+        0%, 92%, 96%, 100% { transform: translate(0, 0); }
+        93% { transform: translate(-2px, 1px); }
+        94% { transform: translate(2px, -1px); }
+        95% { transform: translate(-1px, 0px); }
+      }
+      @keyframes borderPulse-arsenal {
+        0%, 10%, 18%, 55%, 63%, 100% { stroke-opacity: 0.48; }
+        3%, 12%, 58% { stroke-opacity: 1; }
+      }
+    </style>
+
+    <clipPath id="clip-arsenal">
+      <rect width="1200" height="320" rx="14"/>
+    </clipPath>
+
+    <filter id="smokeBlur-arsenal" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" values="0.014 0.028;0.020 0.036;0.014 0.028" dur="12s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="11"/>
+    </filter>
+
+    <filter id="glow-arsenal" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b1"/>
+      <feGaussianBlur stdDeviation="7.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="emeraldSmoke-arsenal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00A859" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#065f46" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="goldSmoke-arsenal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.40"/>
+      <stop offset="55%" stop-color="#92400e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amberSmoke-arsenal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8C00" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#78350f" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14100C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flashGrad-arsenal" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#00A859" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <g clip-path="url(#clip-arsenal)">
+    <rect width="1200" height="320" rx="14" fill="#0D1117"/>
+    <rect class="flash-arsenal" width="1200" height="320" fill="url(#flashGrad-arsenal)"/>
+    <g filter="url(#smokeBlur-arsenal)" class="smoke-b-arsenal">
+      <ellipse cx="880" cy="150" rx="270" ry="110" fill="url(#goldSmoke-arsenal)"/>
+      <ellipse cx="320" cy="210" rx="240" ry="85" fill="url(#emeraldSmoke-arsenal)"/>
+    </g>
+
+    <!-- 2x2 Structured Skill Modules -->
+    <g transform="translate(34, 28)">
+      <!-- Card 1 -->
+      <rect x="0" y="0" width="554" height="104" rx="10" fill="#14100C" fill-opacity="0.88" stroke="#00A859" stroke-width="1.2"/>
+      <text x="18" y="28" fill="#00A859" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14" font-weight="800" letter-spacing="1.4">
+        01 // PROGRAMMING &amp; DATA WRANGLING
+      </text>
+      <text x="18" y="54" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13.5">
+        <tspan x="18" dy="0">Python  •  SQL  •  NumPy  •  Pandas  •  Data Structures</tspan>
+        <tspan x="18" dy="22" fill="#a7f3d0">Data Cleaning  •  Exploratory Data Analysis (EDA)  •  Metrics</tspan>
+      </text>
+
+      <!-- Card 2 -->
+      <rect x="578" y="0" width="554" height="104" rx="10" fill="#14100C" fill-opacity="0.88" stroke="#D4AF37" stroke-width="1.2"/>
+      <text x="596" y="28" fill="#D4AF37" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14" font-weight="800" letter-spacing="1.4">
+        02 // VISUALIZATION &amp; ANALYTICS
+      </text>
+      <text x="596" y="54" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13.5">
+        <tspan x="596" dy="0">Matplotlib  •  Seaborn  •  Microsoft Excel  •  Dashboards</tspan>
+        <tspan x="596" dy="22" fill="#fde68a">Statistical Summaries  •  Trend Analysis  •  Visual Storytelling</tspan>
+      </text>
+
+      <!-- Card 3 -->
+      <rect x="0" y="120" width="554" height="104" rx="10" fill="#14100C" fill-opacity="0.88" stroke="#FF8C00" stroke-width="1.2"/>
+      <text x="18" y="148" fill="#FF8C00" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14" font-weight="800" letter-spacing="1.4">
+        03 // SOFTWARE ENGINEERING FOUNDATIONS
+      </text>
+      <text x="18" y="174" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13.5">
+        <tspan x="18" dy="0">Object-Oriented Programming (OOP)  •  Functional Python</tspan>
+        <tspan x="18" dy="22" fill="#fed7aa">Algorithmic Logic  •  Modular CLI Tools  •  Clean Architecture</tspan>
+      </text>
+
+      <!-- Card 4 -->
+      <rect x="578" y="120" width="554" height="104" rx="10" fill="#14100C" fill-opacity="0.88" stroke="#00A859" stroke-width="1.2"/>
+      <text x="596" y="148" fill="#00A859" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14" font-weight="800" letter-spacing="1.4">
+        04 // WORKFLOW, DATABASES &amp; VERSION CONTROL
+      </text>
+      <text x="596" y="174" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13.5">
+        <tspan x="596" dy="0">Jupyter Notebook  •  VS Code  •  MySQL  •  PostgreSQL  •  SQLite</tspan>
+        <tspan x="596" dy="22" fill="#a7f3d0">Git  •  GitHub  •  Anaconda  •  Linux / Bash Environments</tspan>
+      </text>
+    </g>
+
+    <!-- Sacred Data Pipeline Strip -->
+    <g transform="translate(34, 268)">
+      <rect x="0" y="0" width="1132" height="32" rx="8" fill="#052e16" fill-opacity="0.78" stroke="#00A859" stroke-width="1.1"/>
+      <text x="18" y="21" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="12.5" font-weight="700">
+        <tspan fill="#D4AF37">SACRED DATA PIPELINE :</tspan>  1. Ingest (SQL / CSV / Excel)  ──▶  2. Clean &amp; Structure (Python / NumPy / Pandas)  ──▶  3. Visualize (Matplotlib / Seaborn)  ──▶  4. Ship (Git)
+      </text>
+    </g>
+  </g>
+  <rect class="border-arsenal" width="1200" height="320" rx="14" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+</svg>

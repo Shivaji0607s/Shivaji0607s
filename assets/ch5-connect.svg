@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64">
+  <defs>
+    
+    <style>
+      .smoke-a-c5 {
+        animation: smokeA-c5 11.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-b-c5 {
+        animation: smokeB-c5 9.2s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .flash-c5 {
+        animation: flash-c5 6.9s infinite 2.4s;
+      }
+      .bolt-a-c5 {
+        animation: boltA-c5 6.9s infinite 2.4s;
+      }
+      .bolt-b-c5 {
+        animation: boltB-c5 6.9s infinite 2.4s;
+      }
+      .branch-c5 {
+        animation: branchGlow-c5 6.9s infinite 2.4s;
+      }
+      .glitch-c5 {
+        animation: glitchText-c5 7.5s infinite 2.4s;
+      }
+      .border-c5 {
+        animation: borderPulse-c5 6.9s infinite 2.4s;
+      }
+
+      @keyframes smokeA-c5 {
+        0%   { transform: translate(-22px, 5px) scale(0.96); opacity: 0.25; }
+        50%  { transform: translate(30px, -8px) scale(1.07); opacity: 0.48; }
+        100% { transform: translate(-22px, 5px) scale(0.96); opacity: 0.25; }
+      }
+      @keyframes smokeB-c5 {
+        0%   { transform: translate(26px, 6px) scale(1.04); opacity: 0.20; }
+        50%  { transform: translate(-30px, -9px) scale(0.95); opacity: 0.44; }
+        100% { transform: translate(26px, 6px) scale(1.04); opacity: 0.20; }
+      }
+      @keyframes flash-c5 {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.14; }
+        3%   { opacity: 0.85; }
+        6%   { opacity: 0.26; }
+        12%  { opacity: 0.92; }
+        58%  { opacity: 0.78; }
+      }
+      @keyframes boltA-c5 {
+        0%, 10%, 17%, 100% { opacity: 0.18; }
+        2%   { opacity: 1; }
+        5%   { opacity: 0.24; }
+        11%  { opacity: 1; }
+        14%  { opacity: 0.40; }
+      }
+      @keyframes boltB-c5 {
+        0%, 54%, 64%, 100% { opacity: 0.18; }
+        57%  { opacity: 0.95; }
+        60%  { opacity: 0.30; }
+      }
+      @keyframes branchGlow-c5 {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.45; }
+        3%, 12%, 58% { opacity: 1; }
+      }
+      @keyframes glitchText-c5 {
+        0%, 92%, 96%, 100% { transform: translate(0, 0); }
+        93% { transform: translate(-2px, 1px); }
+        94% { transform: translate(2px, -1px); }
+        95% { transform: translate(-1px, 0px); }
+      }
+      @keyframes borderPulse-c5 {
+        0%, 10%, 18%, 55%, 63%, 100% { stroke-opacity: 0.48; }
+        3%, 12%, 58% { stroke-opacity: 1; }
+      }
+    </style>
+
+    <clipPath id="clip-c5">
+      <rect width="1200" height="64" rx="14"/>
+    </clipPath>
+
+    <filter id="smokeBlur-c5" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" values="0.014 0.028;0.020 0.036;0.014 0.028" dur="12s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="11"/>
+    </filter>
+
+    <filter id="glow-c5" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b1"/>
+      <feGaussianBlur stdDeviation="7.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="emeraldSmoke-c5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00A859" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#065f46" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="goldSmoke-c5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.40"/>
+      <stop offset="55%" stop-color="#92400e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amberSmoke-c5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8C00" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#78350f" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14100C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flashGrad-c5" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#00A859" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <g clip-path="url(#clip-c5)">
+    <rect width="1200" height="64" rx="12" fill="#0D1117"/>
+    <rect class="flash-c5" width="1200" height="64" fill="url(#flashGrad-c5)"/>
+    <g filter="url(#smokeBlur-c5)" class="smoke-a-c5">
+      <ellipse cx="940" cy="32" rx="220" ry="34" fill="url(#emeraldSmoke-c5)"/>
+    </g>
+    <!-- Static Crisp Heading (no text animation on headings) -->
+    <polygon points="26,32 35,23 44,32 35,41" fill="#D4AF37"/>
+    <text x="58" y="38" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="16.5" font-weight="800" letter-spacing="2.2">
+      CHAPTER 05  —  OPEN A CHRONAL TRANSMISSION
+    </text>
+    <!-- Animated TVA Timeline Branch on Right -->
+    <line x1="650" y1="32" x2="1160" y2="32" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="1.2"/>
+    <path class="branch-c5" d="M 650 32 Q 810 46 960 32 T 1160 32" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-dasharray="8 4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="650" cy="32" r="3.5" fill="#00A859"/>
+    <circle cx="1160" cy="32" r="3.5" fill="#D4AF37"/>
+  </g>
+  <rect class="border-c5" width="1200" height="64" rx="12" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+</svg>

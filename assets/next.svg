@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180">
+  <defs>
+    
+    <style>
+      .smoke-a-next {
+        animation: smokeA-next 11.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-b-next {
+        animation: smokeB-next 9.2s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .flash-next {
+        animation: flash-next 6.4s infinite 1.0s;
+      }
+      .bolt-a-next {
+        animation: boltA-next 6.4s infinite 1.0s;
+      }
+      .bolt-b-next {
+        animation: boltB-next 6.4s infinite 1.0s;
+      }
+      .branch-next {
+        animation: branchGlow-next 6.4s infinite 1.0s;
+      }
+      .glitch-next {
+        animation: glitchText-next 7.5s infinite 1.0s;
+      }
+      .border-next {
+        animation: borderPulse-next 6.4s infinite 1.0s;
+      }
+
+      @keyframes smokeA-next {
+        0%   { transform: translate(-22px, 5px) scale(0.96); opacity: 0.25; }
+        50%  { transform: translate(30px, -8px) scale(1.07); opacity: 0.48; }
+        100% { transform: translate(-22px, 5px) scale(0.96); opacity: 0.25; }
+      }
+      @keyframes smokeB-next {
+        0%   { transform: translate(26px, 6px) scale(1.04); opacity: 0.20; }
+        50%  { transform: translate(-30px, -9px) scale(0.95); opacity: 0.44; }
+        100% { transform: translate(26px, 6px) scale(1.04); opacity: 0.20; }
+      }
+      @keyframes flash-next {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.14; }
+        3%   { opacity: 0.85; }
+        6%   { opacity: 0.26; }
+        12%  { opacity: 0.92; }
+        58%  { opacity: 0.78; }
+      }
+      @keyframes boltA-next {
+        0%, 10%, 17%, 100% { opacity: 0.18; }
+        2%   { opacity: 1; }
+        5%   { opacity: 0.24; }
+        11%  { opacity: 1; }
+        14%  { opacity: 0.40; }
+      }
+      @keyframes boltB-next {
+        0%, 54%, 64%, 100% { opacity: 0.18; }
+        57%  { opacity: 0.95; }
+        60%  { opacity: 0.30; }
+      }
+      @keyframes branchGlow-next {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.45; }
+        3%, 12%, 58% { opacity: 1; }
+      }
+      @keyframes glitchText-next {
+        0%, 92%, 96%, 100% { transform: translate(0, 0); }
+        93% { transform: translate(-2px, 1px); }
+        94% { transform: translate(2px, -1px); }
+        95% { transform: translate(-1px, 0px); }
+      }
+      @keyframes borderPulse-next {
+        0%, 10%, 18%, 55%, 63%, 100% { stroke-opacity: 0.48; }
+        3%, 12%, 58% { stroke-opacity: 1; }
+      }
+    </style>
+
+    <clipPath id="clip-next">
+      <rect width="1200" height="180" rx="14"/>
+    </clipPath>
+
+    <filter id="smokeBlur-next" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" values="0.014 0.028;0.020 0.036;0.014 0.028" dur="12s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="11"/>
+    </filter>
+
+    <filter id="glow-next" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b1"/>
+      <feGaussianBlur stdDeviation="7.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="emeraldSmoke-next" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00A859" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#065f46" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="goldSmoke-next" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.40"/>
+      <stop offset="55%" stop-color="#92400e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amberSmoke-next" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8C00" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#78350f" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14100C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flashGrad-next" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#00A859" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#FF8C00" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <g clip-path="url(#clip-next)">
+    <rect width="1200" height="180" rx="14" fill="#0D1117"/>
+    <rect class="flash-next" width="1200" height="180" fill="url(#flashGrad-next)"/>
+    <g filter="url(#smokeBlur-next)" class="smoke-a-next">
+      <ellipse cx="890" cy="90" rx="240" ry="75" fill="url(#amberSmoke-next)"/>
+      <ellipse cx="310" cy="90" rx="220" ry="70" fill="url(#emeraldSmoke-next)"/>
+    </g>
+    <text x="38" y="44" fill="#FF8C00" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13.5" font-weight="800" letter-spacing="2">
+      UPCOMING TIMELINE BRANCHES  //  ROADMAP
+    </text>
+    <text x="38" y="80" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14.5">
+      <tspan x="38" dy="0">•  End-to-End Exploratory Data Analysis (EDA) &amp; Statistical Storytelling Case Studies</tspan>
+      <tspan x="38" dy="25">•  Advanced SQL Analytics, Window Functions &amp; Relational Data Modeling</tspan>
+      <tspan x="38" dy="25">•  Supervised Machine Learning Foundations &amp; Interactive Data Dashboards</tspan>
+    </text>
+    <text x="38" y="162" fill="#00A859" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.2">
+      Learn deeply.  •  Analyze cleanly.  •  Build boldly.
+    </text>
+  </g>
+  <rect class="border-next" width="1200" height="180" rx="14" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+</svg>
