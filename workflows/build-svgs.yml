@@ -1,0 +1,45 @@
+name: Build Loki Sacred Timeline SVGs
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'tools/**'
+      - '.github/workflows/build-svgs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install fonttools
+        run: pip install fonttools
+
+      - name: Download SIL OFL fonts
+        run: |
+          mkdir -p tools/fonts
+          curl -sL "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf" -o tools/fonts/BebasNeue-Regular.ttf
+          curl -sL "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-Regular.ttf" -o tools/fonts/CourierPrime-Regular.ttf
+          curl -sL "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-Bold.ttf" -o tools/fonts/CourierPrime-Bold.ttf
+          curl -sL "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf" -o "tools/fonts/CormorantGaramond-Italic[wght].ttf"
+
+      - name: Generate Loki SVGs
+        run: FONT_DIR=./tools/fonts python3 tools/build_assets.py
+
+      - name: Commit updated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          git diff --staged --quiet || git commit -m "chore: rebuild Loki Sacred Timeline SVGs"
+          git push
