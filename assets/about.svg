@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220">
+  <defs>
+    
+    <style>
+      .smoke-a-about {
+        animation: smokeA-about 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-b-about {
+        animation: smokeB-about 8.8s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-lit-about {
+        animation: flashLit-about 6.0s infinite 0.5s;
+      }
+      .bolt-main-about {
+        animation: strikeMain-about 6.0s infinite 0.5s;
+      }
+      .bolt-sec-about {
+        animation: strikeSec-about 6.0s infinite 0.5s;
+      }
+      .dendrite-about {
+        animation: dendritePulse-about 6.0s infinite 0.5s;
+      }
+      .type-reveal-about {
+        animation: typeReveal-about 6.0s infinite 0.5s;
+      }
+      .cursor-blink-about {
+        animation: cursorBlink-about 0.9s steps(1) infinite;
+      }
+      .border-arc-about {
+        animation: borderArc-about 6.0s infinite 0.5s;
+      }
+
+      @keyframes smokeA-about {
+        0%   { transform: translate(-24px, 6px) scale(0.96); opacity: 0.24; }
+        50%  { transform: translate(32px, -9px) scale(1.07); opacity: 0.48; }
+        100% { transform: translate(-24px, 6px) scale(0.96); opacity: 0.24; }
+      }
+      @keyframes smokeB-about {
+        0%   { transform: translate(28px, 7px) scale(1.04); opacity: 0.20; }
+        50%  { transform: translate(-32px, -10px) scale(0.95); opacity: 0.44; }
+        100% { transform: translate(28px, 7px) scale(1.04); opacity: 0.20; }
+      }
+      @keyframes flashLit-about {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.14; }
+        3%   { opacity: 0.85; }
+        6%   { opacity: 0.25; }
+        12%  { opacity: 0.92; }
+        58%  { opacity: 0.75; }
+      }
+      @keyframes strikeMain-about {
+        0%, 10%, 17%, 100% { opacity: 0.18; }
+        2%   { opacity: 1; }
+        5%   { opacity: 0.24; }
+        11%  { opacity: 1; }
+        14%  { opacity: 0.40; }
+      }
+      @keyframes strikeSec-about {
+        0%, 54%, 64%, 100% { opacity: 0.18; }
+        57%  { opacity: 0.95; }
+        60%  { opacity: 0.30; }
+      }
+      @keyframes dendritePulse-about {
+        0%, 10%, 18%, 55%, 63%, 100% { opacity: 0.16; }
+        3%, 12% { opacity: 0.92; }
+        58%     { opacity: 0.80; }
+      }
+      @keyframes typeReveal-about {
+        0%      { clip-path: inset(0 100% 0 0); opacity: 0.35; }
+        12%     { clip-path: inset(0 72% 0 0); opacity: 0.9; }
+        24%     { clip-path: inset(0 42% 0 0); opacity: 1; }
+        36%     { clip-path: inset(0 14% 0 0); opacity: 1; }
+        44%, 92% { clip-path: inset(0 0% 0 0); opacity: 1; }
+        100%    { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+      }
+      @keyframes cursorBlink-about {
+        0%, 49%  { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes borderArc-about {
+        0%, 10%, 18%, 55%, 63%, 100% { stroke-opacity: 0.45; }
+        3%, 12%, 58% { stroke-opacity: 1; }
+      }
+    </style>
+
+    <clipPath id="clip-about">
+      <rect width="1200" height="220" rx="14"/>
+    </clipPath>
+
+    <filter id="smokeBlur-about" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise">
+        <animate attributeName="baseFrequency" values="0.014 0.028;0.020 0.036;0.014 0.028" dur="12s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="11"/>
+    </filter>
+
+    <filter id="boltGlow-about" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="blur1"/>
+      <feGaussianBlur stdDeviation="7.5" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="smokeEmerald-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#065f46" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="smokeGold-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.40"/>
+      <stop offset="55%" stop-color="#92400e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="smokeMist-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#14532d" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flashGlow-about" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#030806" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <g clip-path="url(#clip-about)">
+    <rect width="1200" height="220" rx="14" fill="#07120e"/>
+    <rect class="smoke-lit-about" width="1200" height="220" fill="url(#flashGlow-about)"/>
+    <g filter="url(#smokeBlur-about)" class="smoke-a-about">
+      <ellipse cx="900" cy="110" rx="250" ry="85" fill="url(#smokeEmerald-about)"/>
+      <ellipse cx="320" cy="160" rx="220" ry="70" fill="url(#smokeGold-about)"/>
+    </g>
+    <g class="bolt-main-about" filter="url(#boltGlow-about)">
+      <polyline fill="none" stroke="#ecfdf5" stroke-width="2.5" stroke-linecap="round"
+        points="1040,0 1012,56 1052,82 1004,152 1036,220"/>
+      <polyline fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"
+        points="1012,56 968,88 944,118"/>
+    </g>
+    <text x="36" y="44" fill="#34d399" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2">
+      ARCHITECT DOSSIER // TIMELINE VARIANT: SHIVAJI-0607
+    </text>
+    <text x="36" y="76" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14.5">
+      <tspan x="36" dy="0">Aspiring Data Scientist turning messy tables, raw logs, and branching hypotheses into clean,</tspan>
+      <tspan x="36" dy="23">structured insights using Python, SQL, NumPy, Pandas, Matplotlib, Seaborn, Excel, and Git.</tspan>
+    </text>
+    <g class="type-reveal-about">
+      <text x="36" y="142" fill="#fbbf24" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">
+        Curiosity is the compass.  •  Data is the timeline.  •  Clarity is the order.
+      </text>
+    </g>
+    <text x="36" y="182" fill="#a7f3d0" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="12.5" font-weight="600">
+      ROLE: Aspiring Data Scientist    |    FOCUS: Data Cleaning, EDA, SQL &amp; Visualization    |    BASE: GitHub
+    </text>
+  </g>
+  <rect class="border-arc-about" width="1200" height="220" rx="14" fill="none" stroke="#14532d" stroke-width="1.5"/>
+</svg>
