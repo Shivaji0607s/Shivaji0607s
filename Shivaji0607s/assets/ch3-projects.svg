@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 56" width="1200" height="56">
-  <rect width="1200" height="56" rx="10" fill="#091410" stroke="#14532d" stroke-width="1.5"/>
-  <polygon points="34,28 42,20 50,28 42,36" fill="#34d399"/>
-  <text x="66" y="33" fill="#34d399" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="16" font-weight="700" letter-spacing="2">
-    03 // FEATURED REPOSITORIES
-  </text>
-  <line x1="460" y1="28" x2="1165" y2="28" stroke="#34d399" stroke-opacity="0.3" stroke-width="1.5"/>
-</svg>
