@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 245" width="1200" height="245">
+  <rect width="1200" height="245" rx="14" fill="#091410" stroke="#14532d" stroke-width="1.5"/>
+  <line x1="770" y1="24" x2="770" y2="221" stroke="#14532d" stroke-width="1.5"/>
+
+  <text x="36" y="46" fill="#fbbf24" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.5">
+    CHRONAL DOSSIER
+  </text>
+  <text x="36" y="80" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="15">
+    <tspan x="36" dy="0">I am Shivaji Sharma, an Aspiring Data Scientist focused on turning</tspan>
+    <tspan x="36" dy="25">raw, unstructured datasets into clear, structured, actionable insights.</tspan>
+    <tspan x="36" dy="34">My workflow combines Python, SQL, exploratory data analysis (EDA), and</tspan>
+    <tspan x="36" dy="25">visual storytelling using NumPy, Pandas, Matplotlib, Seaborn, and Excel</tspan>
+    <tspan x="36" dy="25">within reproducible Jupyter Notebook, VS Code, and Git/GitHub setups.</tspan>
+  </text>
+
+  <text x="802" y="46" fill="#34d399" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.5">
+    TELEMETRY
+  </text>
+  <text x="802" y="80" fill="#a7f3d0" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="14">
+    <tspan x="802" dy="0">Role      : Aspiring Data Scientist</tspan>
+    <tspan x="802" dy="28">Languages : Python, SQL</tspan>
+    <tspan x="802" dy="28">Data/Viz  : NumPy, Pandas, Seaborn</tspan>
+    <tspan x="802" dy="28">Tools     : Jupyter, VS Code, Excel</tspan>
+    <tspan x="802" dy="28">Status    : Open to Roles &amp; Collabs</tspan>
+  </text>
+</svg>

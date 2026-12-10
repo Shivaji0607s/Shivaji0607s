@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030806"/>
+      <stop offset="50%" stop-color="#071610"/>
+      <stop offset="100%" stop-color="#030806"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="16" fill="url(#bgGrad)" stroke="#14532d" stroke-width="2"/>
+
+  <line x1="60" y1="245" x2="1140" y2="245" stroke="#34d399" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M 180 245 Q 420 215 600 245 T 1020 245" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <g transform="translate(600, 56)">
+    <path d="M 0 18 L -34 -12 L -62 6 L -96 -24 L -86 10 L 0 18 Z" fill="url(#goldGrad)" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 0 18 L 34 -12 L 62 6 L 96 -24 L 86 10 L 0 18 Z" fill="url(#goldGrad)" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="0,-20 -14,2 0,18 14,2" fill="#34d399"/>
+    <circle cx="0" cy="1" r="3.5" fill="#050b08"/>
+  </g>
+
+  <text x="600" y="132" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="40" font-weight="800" letter-spacing="3">
+    SHIVAJI SHARMA
+  </text>
+  <text x="600" y="168" text-anchor="middle" fill="#34d399" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="20" font-weight="700" letter-spacing="4">
+    ASPIRING DATA SCIENTIST
+  </text>
+  <text x="600" y="206" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="15" font-weight="600" letter-spacing="1.5">
+    Python  •  SQL  •  NumPy  •  Pandas  •  Matplotlib  •  Seaborn  •  Excel  •  Git
+  </text>
+  <text x="600" y="274" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, 'Fira Code', Consolas, monospace" font-size="13" opacity="0.85">
+    WEAVING ORDER ACROSS EVERY BRANCHING DATA TIMELINE
+  </text>
+</svg>
