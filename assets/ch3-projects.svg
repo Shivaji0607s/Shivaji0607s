@@ -1,30 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%" role="img" aria-label="Chapter 03: Featured Projects and Builds">
   <defs>
     <linearGradient id="ch3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#061210" />
-      <stop offset="55%" stop-color="#0B1E1A" />
-      <stop offset="100%" stop-color="#131610" />
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0D1629" />
+      <stop offset="100%" stop-color="#091C24" />
     </linearGradient>
 
-    <linearGradient id="emeraldGold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.25" />
-      <stop offset="55%" stop-color="#34D399" stop-opacity="0.95" />
+    <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85" />
+    </linearGradient>
+
+    <linearGradient id="branchLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.95" />
       <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.95" />
     </linearGradient>
 
-    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.85" />
-    </linearGradient>
-
-    <radialGradient id="emeraldGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.25" />
-      <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.07" />
-      <stop offset="100%" stop-color="#061210" stop-opacity="0" />
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#A855F7" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
     </radialGradient>
 
-    <pattern id="ch3Grid" width="34" height="34" patternUnits="userSpaceOnUse">
-      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#14332C" stroke-width="0.7" opacity="0.65" />
+    <pattern id="ch3Grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#334155" opacity="0.55" />
     </pattern>
 
     <style>
@@ -32,53 +33,60 @@
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         font-size: 30px;
         font-weight: 800;
-        fill: #ECFDF5;
+        fill: #F8FAFC;
         letter-spacing: 0.5px;
       }
       .ch3-subtitle {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         font-size: 14px;
         font-weight: 500;
-        fill: #A7F3D0;
-        opacity: 0.82;
+        fill: #94A3B8;
       }
       .ch3-tag {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 11px;
         font-weight: 700;
-        fill: #FBBF24;
+        fill: #38BDF8;
         letter-spacing: 1.4px;
       }
-      .ch3-badge-text {
+      .ch3-pill-text {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 11px;
-        font-weight: 700;
-        fill: #34D399;
-        letter-spacing: 1.3px;
+        font-weight: 600;
+        fill: #E2E8F0;
       }
-      .timeline-flow {
+      .orbit-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinSlow 24s linear infinite;
+      }
+      .orbit-spin-rev {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinReverse 32s linear infinite;
+      }
+      .branch-dash {
         stroke-dasharray: 16 10;
-        animation: flowDash 3.2s linear infinite;
+        animation: dashMove 3s linear infinite;
       }
-      .glow-breathe {
+      .node-pulse {
         transform-box: fill-box;
         transform-origin: center;
-        animation: breatheGlow 5.5s ease-in-out infinite;
+        animation: pulseNode 2.8s ease-in-out infinite;
       }
-      .beacon-pulse {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: pulseBeacon 2.6s ease-in-out infinite;
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
       }
-      @keyframes flowDash {
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes dashMove {
         from { stroke-dashoffset: 0; }
         to { stroke-dashoffset: -52; }
       }
-      @keyframes breatheGlow {
-        0%, 100% { transform: scale(1); opacity: 0.7; }
-        50% { transform: scale(1.1); opacity: 1; }
-      }
-      @keyframes pulseBeacon {
+      @keyframes pulseNode {
         0%, 100% { transform: scale(1); opacity: 0.85; }
         50% { transform: scale(1.25); opacity: 1; }
       }
@@ -88,32 +96,52 @@
   
   <rect width="900" height="240" rx="14" fill="url(#ch3Bg)" />
   <rect width="900" height="240" rx="14" fill="url(#ch3Grid)" />
-  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#1E463C" stroke-width="1.2" />
+  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#1E293B" stroke-width="1.2" />
 
   
-  <ellipse cx="725" cy="120" rx="155" ry="90" fill="url(#emeraldGlow)" class="glow-breathe" />
+  <circle cx="715" cy="120" r="105" fill="url(#coreGlow)" />
+
+  <g class="orbit-spin">
+    <ellipse cx="715" cy="120" rx="88" ry="38" fill="none" stroke="url(#orbitStroke)" stroke-width="1.6" stroke-dasharray="10 6" />
+    <circle cx="803" cy="120" r="5" fill="#38BDF8" />
+  </g>
+
+  <g class="orbit-spin-rev">
+    <ellipse cx="715" cy="120" rx="64" ry="86" fill="none" stroke="url(#orbitStroke)" stroke-width="1.4" opacity="0.75" />
+    <circle cx="715" cy="34" r="4.5" fill="#FBBF24" />
+  </g>
 
   
-  <path d="M 435 120 C 510 120, 545 64, 645 64 L 850 64" fill="none" stroke="url(#emeraldGold)" stroke-width="2.4" class="timeline-flow" />
-  <path d="M 435 120 L 850 120" fill="none" stroke="url(#goldAccent)" stroke-width="2" opacity="0.7" class="timeline-flow" />
-  <path d="M 435 120 C 510 120, 545 176, 645 176 L 850 176" fill="none" stroke="url(#emeraldGold)" stroke-width="2.4" class="timeline-flow" />
+  <path d="M 415 120 C 495 120, 540 72, 635 72 L 715 120 L 845 120" fill="none" stroke="url(#branchLine)" stroke-width="2.2" class="branch-dash" />
+  <path d="M 455 120 C 525 120, 565 172, 650 172 L 715 120" fill="none" stroke="url(#branchLine)" stroke-width="1.8" opacity="0.8" class="branch-dash" />
+
+  <circle cx="715" cy="120" r="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" class="node-pulse" />
+  <circle cx="715" cy="120" r="4" fill="#FBBF24" />
+  <circle cx="635" cy="72" r="4" fill="#38BDF8" />
+  <circle cx="650" cy="172" r="4" fill="#A855F7" />
 
   
-  <circle cx="435" cy="120" r="9" fill="#0B1E1A" stroke="#34D399" stroke-width="2.5" class="beacon-pulse" />
-  <circle cx="435" cy="120" r="3.8" fill="#FBBF24" />
-
-  <circle cx="645" cy="64" r="4.5" fill="#34D399" />
-  <circle cx="715" cy="120" r="4.5" fill="#FBBF24" />
-  <circle cx="645" cy="176" r="4.5" fill="#34D399" />
+  <rect x="36" y="32" width="174" height="26" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1" />
+  <text x="123" y="49" text-anchor="middle" class="ch3-tag">CHAPTER 03 // PROJECTS</text>
 
   
-  <rect x="36" y="32" width="174" height="26" rx="6" fill="#0D2620" stroke="#34D399" stroke-width="1" />
-  <text x="123" y="49" text-anchor="middle" class="ch3-badge-text">CHAPTER 03 // PROJECTS</text>
+  <text x="36" y="98" class="ch3-title">Selected Builds &amp; Case Studies</text>
+  <text x="36" y="130" class="ch3-subtitle">End-to-end applications, interactive tools, and production-minded builds.</text>
 
   
-  <text x="36" y="100" class="ch3-title">Selected Builds &amp; Case Studies</text>
-  <text x="36" y="132" class="ch3-subtitle">End-to-end applications, interactive tools, and production-minded experiments.</text>
+  <g transform="translate(36, 158)">
+    <rect x="0" y="0" width="112" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="56" y="17" text-anchor="middle" class="ch3-pill-text">Web Apps</text>
 
-  
-  <text x="36" y="186" class="ch3-tag">VERIFIED REPOSITORIES // ARCHITECTURE, UI &amp; DEPLOYMENT</text>
+    <rect x="122" y="0" width="116" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="180" y="17" text-anchor="middle" class="ch3-pill-text">Dashboards</text>
+
+    <rect x="248" y="0" width="126" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="311" y="17" text-anchor="middle" class="ch3-pill-text">Interactive UI</text>
+
+    <rect x="384" y="0" width="118" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="443" y="17" text-anchor="middle" class="ch3-pill-text">Open Source</text>
+  </g>
+
+  <text x="36" y="212" class="ch3-tag">SHIPPED WORK // ARCHITECTURE, UI &amp; DEPLOYMENT</text>
 </svg>
