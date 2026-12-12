@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 205" width="585" height="205">
+  <defs>
+    <style>
+      .grid-drift-p5 {
+        animation: gridDrift-p5 16s linear infinite;
+      }
+      .scanline-p5 {
+        animation: scanMove-p5 5.5s ease-in-out infinite 1.0s;
+      }
+      .pulse-p5 {
+        animation: neonPulse-p5 5.5s ease-in-out infinite 1.0s;
+      }
+      .border-p5 {
+        animation: borderGlow-p5 5.5s ease-in-out infinite 1.0s;
+      }
+      .dash-p5 {
+        animation: dashFlow-p5 4s linear infinite;
+      }
+      .orb-a-p5 {
+        animation: orbFloatA-p5 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-p5 {
+        animation: orbFloatB-p5 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-p5 {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-p5 {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(225px); opacity: 0; }
+      }
+      @keyframes neonPulse-p5 {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-p5 {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-p5 {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-p5 {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-p5 {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-p5">
+      <rect width="585" height="205" rx="14"/>
+    </clipPath>
+
+    <linearGradient id="bg-p5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-p5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-p5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-p5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-p5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-p5" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-p5" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-p5)">
+    <rect width="585" height="205" fill="url(#bg-p5)"/>
+    <rect x="-32" y="-32" width="649" height="269" fill="url(#grid-p5)" class="grid-drift-p5"/>
+    <ellipse cx="128" cy="92" rx="152" ry="112" fill="url(#cyanGlow-p5)" class="orb-a-p5"/>
+    <ellipse cx="456" cy="112" rx="152" ry="112" fill="url(#magGlow-p5)" class="orb-b-p5"/>
+    <rect x="0" y="0" width="585" height="3" fill="url(#neon-p5)" class="scanline-p5"/>
+  </g>
+  <rect x="1" y="1" width="583" height="203" rx="14" fill="none" stroke="url(#neon-p5)" stroke-width="1.6" class="border-p5"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 571 26 L 571 14 L 557 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 179 L 14 191 L 28 191" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 571 179 L 571 191 L 557 191" fill="none" stroke="#00f3ff" stroke-width="2"/>
+
+  <circle cx="32" cy="34" r="4.5" fill="#ff007f" class="pulse-p5"/>
+  <text x="46" y="38" fill="#ff007f" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" font-weight="700" letter-spacing="2">
+    ACTIVE DEVELOPMENT  //  UPCOMING REPOSITORIES
+  </text>
+
+  <text x="30" y="76" fill="#ffffff" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="0.5">
+    Data Analytics &amp; SQL Lab
+  </text>
+
+  <text x="30" y="110" fill="#cbd5e1" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">
+    Exploratory Data Analysis notebooks, SQL analytics queries,
+  </text>
+  <text x="30" y="132" fill="#cbd5e1" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">
+    and Pandas visualization dashboards currently in progress.
+  </text>
+
+  <line x1="30" y1="156" x2="555" y2="156" stroke="url(#neon-p5)" stroke-width="1" stroke-dasharray="8 5" class="dash-p5"/>
+  <text x="30" y="180" fill="#94a3b8" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" letter-spacing="0.8">
+    Status: In Progress  •  Explore All Repositories ──▶
+  </text>
+</svg>

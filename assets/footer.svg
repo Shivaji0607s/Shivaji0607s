@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260">
+  <defs>
+    <style>
+      .grid-drift-footer {
+        animation: gridDrift-footer 16s linear infinite;
+      }
+      .scanline-footer {
+        animation: scanMove-footer 6.5s ease-in-out infinite 0.5s;
+      }
+      .pulse-footer {
+        animation: neonPulse-footer 6.5s ease-in-out infinite 0.5s;
+      }
+      .border-footer {
+        animation: borderGlow-footer 6.5s ease-in-out infinite 0.5s;
+      }
+      .dash-footer {
+        animation: dashFlow-footer 4s linear infinite;
+      }
+      .orb-a-footer {
+        animation: orbFloatA-footer 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-footer {
+        animation: orbFloatB-footer 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-footer {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-footer {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(280px); opacity: 0; }
+      }
+      @keyframes neonPulse-footer {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-footer {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-footer {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-footer {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-footer {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-footer">
+      <rect width="1200" height="260" rx="14"/>
+    </clipPath>
+
+    <linearGradient id="bg-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-footer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-footer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-footer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-footer" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-footer" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .f-rot { animation: fRot 22s linear infinite; transform-origin: 600px 115px; }
+    .f-rot-rev { animation: fRotRev 16s linear infinite; transform-origin: 600px 115px; }
+    @keyframes fRot { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes fRotRev { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+  </style>
+  <g clip-path="url(#clip-footer)">
+    <rect width="1200" height="260" fill="url(#bg-footer)"/>
+    <rect x="-32" y="-32" width="1264" height="324" fill="url(#grid-footer)" class="grid-drift-footer"/>
+    <ellipse cx="264" cy="117" rx="312" ry="143" fill="url(#cyanGlow-footer)" class="orb-a-footer"/>
+    <ellipse cx="936" cy="143" rx="312" ry="143" fill="url(#magGlow-footer)" class="orb-b-footer"/>
+    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-footer)" class="scanline-footer"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="258" rx="14" fill="none" stroke="url(#neon-footer)" stroke-width="1.6" class="border-footer"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 234 L 14 246 L 28 246" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 1186 234 L 1186 246 L 1172 246" fill="none" stroke="#00f3ff" stroke-width="2"/>
+
+  <!-- Left Status Panel -->
+  <rect x="44" y="68" width="340" height="86" rx="10" fill="#0a081e" stroke="#00f3ff" stroke-width="1.2"/>
+  <text x="64" y="100" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="2">
+    PROFILE // @SHIVAJI0607S
+  </text>
+  <text x="64" y="130" fill="#e2e8f0" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="600">
+    Python • SQL • Pandas • EDA
+  </text>
+
+  <!-- Center Geometric Node Emblem -->
+  <circle cx="600" cy="115" r="64" fill="none" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="14 8" class="f-rot"/>
+  <circle cx="600" cy="115" r="46" fill="none" stroke="#ff007f" stroke-width="1.5" stroke-dasharray="8 6" class="f-rot-rev"/>
+  <polygon points="600,82 630,115 600,148 570,115" fill="#0d0a26" stroke="url(#neon-footer)" stroke-width="2" filter="url(#glow-footer)"/>
+  <circle cx="600" cy="115" r="6" fill="#00f3ff" class="pulse-footer"/>
+
+  <!-- Right Status Panel -->
+  <rect x="816" y="68" width="340" height="86" rx="10" fill="#0a081e" stroke="#ff007f" stroke-width="1.2"/>
+  <text x="836" y="100" fill="#ff4da6" font-family="Consolas, 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="2">
+    PORTFOLIO STATUS // ACTIVE
+  </text>
+  <text x="836" y="130" fill="#e2e8f0" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="600">
+    Data Science &amp; Analytics Build
+  </text>
+
+  <!-- Connecting Wave Lines -->
+  <line x1="384" y1="111" x2="536" y2="111" stroke="#00f3ff" stroke-width="1.4" stroke-dasharray="8 5" class="dash-footer"/>
+  <line x1="664" y1="111" x2="816" y2="111" stroke="#ff007f" stroke-width="1.4" stroke-dasharray="8 5" class="dash-footer"/>
+
+  <text x="600" y="226" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Fira Code', monospace" font-size="13.5" font-weight="700" letter-spacing="2.5">
+    SHIVAJI SHARMA  •  BUILT WITH MARKDOWN, CUSTOM SVG &amp; GITHUB ACTIONS
+  </text>
+</svg>

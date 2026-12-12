@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 52" width="320" height="52">
+  <defs>
+    <style>
+      .grid-drift-btn3 {
+        animation: gridDrift-btn3 16s linear infinite;
+      }
+      .scanline-btn3 {
+        animation: scanMove-btn3 5.0s ease-in-out infinite 0.8s;
+      }
+      .pulse-btn3 {
+        animation: neonPulse-btn3 5.0s ease-in-out infinite 0.8s;
+      }
+      .border-btn3 {
+        animation: borderGlow-btn3 5.0s ease-in-out infinite 0.8s;
+      }
+      .dash-btn3 {
+        animation: dashFlow-btn3 4s linear infinite;
+      }
+      .orb-a-btn3 {
+        animation: orbFloatA-btn3 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-btn3 {
+        animation: orbFloatB-btn3 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-btn3 {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-btn3 {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(72px); opacity: 0; }
+      }
+      @keyframes neonPulse-btn3 {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-btn3 {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-btn3 {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-btn3 {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-btn3 {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-btn3">
+      <rect width="320" height="52" rx="12"/>
+    </clipPath>
+
+    <linearGradient id="bg-btn3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-btn3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-btn3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-btn3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-btn3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-btn3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-btn3" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-btn3)">
+    <rect width="320" height="52" fill="url(#bg-btn3)"/>
+    <rect x="-32" y="-32" width="384" height="116" fill="url(#grid-btn3)" class="grid-drift-btn3"/>
+    <ellipse cx="70" cy="23" rx="83" ry="28" fill="url(#cyanGlow-btn3)" class="orb-a-btn3"/>
+    <ellipse cx="249" cy="28" rx="83" ry="28" fill="url(#magGlow-btn3)" class="orb-b-btn3"/>
+    <rect x="0" y="0" width="320" height="3" fill="url(#neon-btn3)" class="scanline-btn3"/>
+  </g>
+  <rect x="1" y="1" width="318" height="50" rx="12" fill="none" stroke="url(#neon-btn3)" stroke-width="1.6" class="border-btn3"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 306 26 L 306 14 L 292 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 26 L 14 38 L 28 38" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 306 26 L 306 38 L 292 38" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <circle cx="28" cy="26" r="4" fill="#ff007f" class="pulse-btn3"/>
+  <text x="168" y="31" text-anchor="middle" fill="#ffffff" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="700" letter-spacing="2" filter="url(#glow-btn3)">
+    BROWSE REPOSITORIES  ──▶
+  </text>
+</svg>

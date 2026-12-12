@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185">
+  <defs>
+    <style>
+      .grid-drift-next {
+        animation: gridDrift-next 16s linear infinite;
+      }
+      .scanline-next {
+        animation: scanMove-next 6.2s ease-in-out infinite 0.8s;
+      }
+      .pulse-next {
+        animation: neonPulse-next 6.2s ease-in-out infinite 0.8s;
+      }
+      .border-next {
+        animation: borderGlow-next 6.2s ease-in-out infinite 0.8s;
+      }
+      .dash-next {
+        animation: dashFlow-next 4s linear infinite;
+      }
+      .orb-a-next {
+        animation: orbFloatA-next 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-next {
+        animation: orbFloatB-next 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-next {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-next {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(205px); opacity: 0; }
+      }
+      @keyframes neonPulse-next {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-next {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-next {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-next {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-next {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-next">
+      <rect width="1200" height="185" rx="14"/>
+    </clipPath>
+
+    <linearGradient id="bg-next" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-next" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-next" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-next" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-next" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-next" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-next" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-next)">
+    <rect width="1200" height="185" fill="url(#bg-next)"/>
+    <rect x="-32" y="-32" width="1264" height="249" fill="url(#grid-next)" class="grid-drift-next"/>
+    <ellipse cx="264" cy="83" rx="312" ry="101" fill="url(#cyanGlow-next)" class="orb-a-next"/>
+    <ellipse cx="936" cy="101" rx="312" ry="101" fill="url(#magGlow-next)" class="orb-b-next"/>
+    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-next)" class="scanline-next"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="183" rx="14" fill="none" stroke="url(#neon-next)" stroke-width="1.6" class="border-next"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 159 L 14 171 L 28 171" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 1186 159 L 1186 171 L 1172 171" fill="none" stroke="#00f3ff" stroke-width="2"/>
+
+  <text x="44" y="42" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="700" letter-spacing="2.5">
+    UPCOMING MILESTONES  //  TECHNICAL ROADMAP
+  </text>
+
+  <text x="44" y="76" fill="#f1f5f9" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5">
+    <tspan fill="#00f3ff" font-weight="700">•</tspan>  End-to-End Exploratory Data Analysis (EDA) &amp; Statistical Storytelling Case Studies
+  </text>
+  <text x="44" y="104" fill="#f1f5f9" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5">
+    <tspan fill="#ff007f" font-weight="700">•</tspan>  Advanced SQL Analytics, Window Functions &amp; Relational Data Modeling
+  </text>
+  <text x="44" y="132" fill="#f1f5f9" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5">
+    <tspan fill="#c084fc" font-weight="700">•</tspan>  Supervised Machine Learning Foundations &amp; Interactive Data Dashboards
+  </text>
+
+  <text x="600" y="166" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Fira Code', monospace" font-size="13" letter-spacing="2">
+    Learn deeply.  •  Analyze cleanly.  •  Build consistently.
+  </text>
+</svg>

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330">
+  <defs>
+    <style>
+      .grid-drift-arsenal {
+        animation: gridDrift-arsenal 16s linear infinite;
+      }
+      .scanline-arsenal {
+        animation: scanMove-arsenal 6.0s ease-in-out infinite 0.6s;
+      }
+      .pulse-arsenal {
+        animation: neonPulse-arsenal 6.0s ease-in-out infinite 0.6s;
+      }
+      .border-arsenal {
+        animation: borderGlow-arsenal 6.0s ease-in-out infinite 0.6s;
+      }
+      .dash-arsenal {
+        animation: dashFlow-arsenal 4s linear infinite;
+      }
+      .orb-a-arsenal {
+        animation: orbFloatA-arsenal 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-arsenal {
+        animation: orbFloatB-arsenal 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-arsenal {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-arsenal {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(350px); opacity: 0; }
+      }
+      @keyframes neonPulse-arsenal {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-arsenal {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-arsenal {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-arsenal {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-arsenal {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-arsenal">
+      <rect width="1200" height="330" rx="14"/>
+    </clipPath>
+
+    <linearGradient id="bg-arsenal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-arsenal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-arsenal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-arsenal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-arsenal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-arsenal" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-arsenal" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-arsenal)">
+    <rect width="1200" height="330" fill="url(#bg-arsenal)"/>
+    <rect x="-32" y="-32" width="1264" height="394" fill="url(#grid-arsenal)" class="grid-drift-arsenal"/>
+    <ellipse cx="264" cy="148" rx="312" ry="181" fill="url(#cyanGlow-arsenal)" class="orb-a-arsenal"/>
+    <ellipse cx="936" cy="181" rx="312" ry="181" fill="url(#magGlow-arsenal)" class="orb-b-arsenal"/>
+    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-arsenal)" class="scanline-arsenal"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="328" rx="14" fill="none" stroke="url(#neon-arsenal)" stroke-width="1.6" class="border-arsenal"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 304 L 14 316 L 28 316" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 1186 304 L 1186 316 L 1172 316" fill="none" stroke="#00f3ff" stroke-width="2"/>
+
+  <!-- 2x2 Capability Matrix -->
+  <g transform="translate(36, 26)">
+    <!-- Box 1 -->
+    <rect x="0" y="0" width="552" height="114" rx="12" fill="#0a081e" stroke="#00f3ff" stroke-width="1.2"/>
+    <text x="20" y="30" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="700" letter-spacing="1.5">
+      01 // PROGRAMMING &amp; DATA WRANGLING
+    </text>
+    <text x="20" y="60" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="15">
+      Python  •  SQL  •  NumPy  •  Pandas  •  Data Structures
+    </text>
+    <text x="20" y="88" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="14.5">
+      Data Cleaning  •  Exploratory Data Analysis (EDA)  •  Metrics
+    </text>
+
+    <!-- Box 2 -->
+    <rect x="576" y="0" width="552" height="114" rx="12" fill="#0a081e" stroke="#ff007f" stroke-width="1.2"/>
+    <text x="596" y="30" fill="#ff4da6" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="700" letter-spacing="1.5">
+      02 // VISUALIZATION &amp; ANALYTICS
+    </text>
+    <text x="596" y="60" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="15">
+      Matplotlib  •  Seaborn  •  Microsoft Excel  •  Dashboards
+    </text>
+    <text x="596" y="88" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="14.5">
+      Statistical Summaries  •  Trend Analysis  •  Visual Storytelling
+    </text>
+
+    <!-- Box 3 -->
+    <rect x="0" y="130" width="552" height="114" rx="12" fill="#0a081e" stroke="#a855f7" stroke-width="1.2"/>
+    <text x="20" y="160" fill="#c084fc" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="700" letter-spacing="1.5">
+      03 // SOFTWARE ENGINEERING FOUNDATIONS
+    </text>
+    <text x="20" y="190" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="15">
+      Object-Oriented Programming (OOP)  •  Functional Python
+    </text>
+    <text x="20" y="218" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="14.5">
+      Algorithmic Logic  •  Modular CLI Tools  •  Clean Architecture
+    </text>
+
+    <!-- Box 4 -->
+    <rect x="576" y="130" width="552" height="114" rx="12" fill="#0a081e" stroke="#00f3ff" stroke-width="1.2"/>
+    <text x="596" y="160" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="700" letter-spacing="1.5">
+      04 // WORKFLOW, DATABASES &amp; VERSION CONTROL
+    </text>
+    <text x="596" y="190" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="15">
+      Jupyter Notebook  •  VS Code  •  MySQL  •  PostgreSQL  •  SQLite
+    </text>
+    <text x="596" y="218" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="14.5">
+      Git  •  GitHub  •  Anaconda  •  Linux / Bash Environments
+    </text>
+  </g>
+
+  <!-- Bottom End-to-End Pipeline Strip -->
+  <rect x="36" y="282" width="1128" height="32" rx="8" fill="#0d0a26" stroke="url(#neon-arsenal)" stroke-width="1.1"/>
+  <text x="600" y="303" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="1">
+    <tspan fill="#00f3ff">END-TO-END WORKFLOW :</tspan>  1. Ingest (SQL / CSV / Excel)  ──▶  2. Clean &amp; Transform (Python / NumPy / Pandas)  ──▶  3. Visualize (Matplotlib / Seaborn)  ──▶  4. Version &amp; Ship (Git)
+  </text>
+</svg>

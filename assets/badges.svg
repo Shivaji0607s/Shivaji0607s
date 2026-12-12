@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64">
+  <defs>
+    <style>
+      .grid-drift-badges {
+        animation: gridDrift-badges 16s linear infinite;
+      }
+      .scanline-badges {
+        animation: scanMove-badges 6.2s ease-in-out infinite 0.3s;
+      }
+      .pulse-badges {
+        animation: neonPulse-badges 6.2s ease-in-out infinite 0.3s;
+      }
+      .border-badges {
+        animation: borderGlow-badges 6.2s ease-in-out infinite 0.3s;
+      }
+      .dash-badges {
+        animation: dashFlow-badges 4s linear infinite;
+      }
+      .orb-a-badges {
+        animation: orbFloatA-badges 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-badges {
+        animation: orbFloatB-badges 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-badges {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-badges {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(84px); opacity: 0; }
+      }
+      @keyframes neonPulse-badges {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-badges {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-badges {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-badges {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-badges {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-badges">
+      <rect width="1200" height="64" rx="14"/>
+    </clipPath>
+
+    <linearGradient id="bg-badges" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-badges" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-badges" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-badges" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-badges" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-badges" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-badges" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-badges)">
+    <rect width="1200" height="64" fill="url(#bg-badges)"/>
+    <rect x="-32" y="-32" width="1264" height="128" fill="url(#grid-badges)" class="grid-drift-badges"/>
+    <ellipse cx="264" cy="28" rx="312" ry="35" fill="url(#cyanGlow-badges)" class="orb-a-badges"/>
+    <ellipse cx="936" cy="35" rx="312" ry="35" fill="url(#magGlow-badges)" class="orb-b-badges"/>
+    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-badges)" class="scanline-badges"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="62" rx="14" fill="none" stroke="url(#neon-badges)" stroke-width="1.6" class="border-badges"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 38 L 14 50 L 28 50" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 1186 38 L 1186 50 L 1172 50" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <text x="600" y="38" text-anchor="middle" fill="#f1f5f9" font-family="Consolas, 'Fira Code', monospace" font-size="15.5" font-weight="700" letter-spacing="2">
+    <tspan fill="#00f3ff">Aspiring Data Scientist</tspan>
+    <tspan fill="#64748b">  ·  </tspan>
+    <tspan fill="#e2e8f0">Python &amp; SQL</tspan>
+    <tspan fill="#64748b">  ·  </tspan>
+    <tspan fill="#ff4da6">EDA &amp; Visualization</tspan>
+    <tspan fill="#64748b">  ·  </tspan>
+    <tspan fill="#c084fc">@Shivaji0607s</tspan>
+  </text>
+</svg>

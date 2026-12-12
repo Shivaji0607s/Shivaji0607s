@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 315" width="1200" height="315">
+  <defs>
+    <style>
+      .grid-drift-about {
+        animation: gridDrift-about 16s linear infinite;
+      }
+      .scanline-about {
+        animation: scanMove-about 6.2s ease-in-out infinite 0.4s;
+      }
+      .pulse-about {
+        animation: neonPulse-about 6.2s ease-in-out infinite 0.4s;
+      }
+      .border-about {
+        animation: borderGlow-about 6.2s ease-in-out infinite 0.4s;
+      }
+      .dash-about {
+        animation: dashFlow-about 4s linear infinite;
+      }
+      .orb-a-about {
+        animation: orbFloatA-about 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-about {
+        animation: orbFloatB-about 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-about {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-about {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(335px); opacity: 0; }
+      }
+      @keyframes neonPulse-about {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-about {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-about {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-about {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-about {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-about">
+      <rect width="1200" height="315" rx="14"/>
+    </clipPath>
+
+    <linearGradient id="bg-about" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-about" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-about" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-about" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-about" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-about)">
+    <rect width="1200" height="315" fill="url(#bg-about)"/>
+    <rect x="-32" y="-32" width="1264" height="379" fill="url(#grid-about)" class="grid-drift-about"/>
+    <ellipse cx="264" cy="141" rx="312" ry="173" fill="url(#cyanGlow-about)" class="orb-a-about"/>
+    <ellipse cx="936" cy="173" rx="312" ry="173" fill="url(#magGlow-about)" class="orb-b-about"/>
+    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-about)" class="scanline-about"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="313" rx="14" fill="none" stroke="url(#neon-about)" stroke-width="1.6" class="border-about"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 289 L 14 301 L 28 301" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 1186 289 L 1186 301 L 1172 301" fill="none" stroke="#00f3ff" stroke-width="2"/>
+
+  <text x="44" y="44" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="13.5" font-weight="700" letter-spacing="2.5">
+    PROFILE OVERVIEW  //  DATA SCIENCE &amp; ANALYTICS
+  </text>
+
+  <text x="44" y="82" fill="#e2e8f0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5">
+    Hey, I&apos;m <tspan fill="#ffffff" font-weight="700">Shivaji Sharma</tspan> — an <tspan fill="#00f3ff" font-weight="700">Aspiring Data Scientist</tspan> who enjoys turning raw data, messy
+  </text>
+  <text x="44" y="108" fill="#e2e8f0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5">
+    spreadsheets, and analytical questions into clear insights and structured Python systems.
+  </text>
+  <text x="44" y="134" fill="#cbd5e1" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">
+    My work focuses on data cleaning, exploratory data analysis, SQL querying, and visual reporting —
+  </text>
+  <text x="44" y="160" fill="#cbd5e1" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">
+    dissecting complex datasets, writing modular code, and bringing clarity to every project I build.
+  </text>
+
+  <!-- 4 Telemetry Stat Cards -->
+  <g transform="translate(44, 186)">
+    <rect x="0" y="0" width="265" height="74" rx="10" fill="#0a081e" stroke="#00f3ff" stroke-width="1.2"/>
+    <text x="18" y="27" fill="#00f3ff" font-family="Consolas, monospace" font-size="12" letter-spacing="2">ROLE</text>
+    <text x="18" y="54" fill="#ffffff" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="700">Aspiring Data Scientist</text>
+
+    <rect x="282" y="0" width="265" height="74" rx="10" fill="#0a081e" stroke="#a855f7" stroke-width="1.2"/>
+    <text x="300" y="27" fill="#c084fc" font-family="Consolas, monospace" font-size="12" letter-spacing="2">CORE DOMAIN</text>
+    <text x="300" y="54" fill="#ffffff" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="700">Data Science &amp; Analytics</text>
+
+    <rect x="564" y="0" width="265" height="74" rx="10" fill="#0a081e" stroke="#ff007f" stroke-width="1.2"/>
+    <text x="582" y="27" fill="#ff4da6" font-family="Consolas, monospace" font-size="12" letter-spacing="2">PRIMARY TOOLKIT</text>
+    <text x="582" y="54" fill="#ffffff" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="700">Python · SQL · Pandas · EDA</text>
+
+    <rect x="846" y="0" width="266" height="74" rx="10" fill="#0a081e" stroke="#00f3ff" stroke-width="1.2"/>
+    <text x="864" y="27" fill="#00f3ff" font-family="Consolas, monospace" font-size="12" letter-spacing="2">CURRENT STATUS</text>
+    <text x="864" y="54" fill="#ffffff" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="700">Active &amp; Building</text>
+  </g>
+
+  <text x="600" y="294" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Fira Code', monospace" font-size="13" letter-spacing="2">
+    Curiosity drives discovery.  •  Structure powers analysis.  •  Clarity delivers impact.
+  </text>
+</svg>

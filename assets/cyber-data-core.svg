@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <style>
+      .grid-drift-core {
+        animation: gridDrift-core 16s linear infinite;
+      }
+      .scanline-core {
+        animation: scanMove-core 5.0s ease-in-out infinite 0.3s;
+      }
+      .pulse-core {
+        animation: neonPulse-core 5.0s ease-in-out infinite 0.3s;
+      }
+      .border-core {
+        animation: borderGlow-core 5.0s ease-in-out infinite 0.3s;
+      }
+      .dash-core {
+        animation: dashFlow-core 4s linear infinite;
+      }
+      .orb-a-core {
+        animation: orbFloatA-core 11s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .orb-b-core {
+        animation: orbFloatB-core 9.5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes gridDrift-core {
+        0%   { transform: translate(0px, 0px); }
+        100% { transform: translate(32px, 32px); }
+      }
+      @keyframes scanMove-core {
+        0%   { transform: translateY(-20px); opacity: 0; }
+        15%  { opacity: 0.55; }
+        85%  { opacity: 0.55; }
+        100% { transform: translateY(380px); opacity: 0; }
+      }
+      @keyframes neonPulse-core {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+      @keyframes borderGlow-core {
+        0%, 100% { stroke-opacity: 0.52; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes dashFlow-core {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes orbFloatA-core {
+        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
+        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
+      }
+      @keyframes orbFloatB-core {
+        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
+        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
+      }
+    </style>
+
+    <clipPath id="clip-core">
+      <rect width="360" height="360" rx="24"/>
+    </clipPath>
+
+    <linearGradient id="bg-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06040f"/>
+      <stop offset="50%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+
+    <linearGradient id="neon-core" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="cyanMag-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magGlow-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-core" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow-core" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="6.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .ring-outer { animation: spinCW 20s linear infinite; transform-origin: 180px 180px; }
+    .ring-mid   { animation: spinCCW 14s linear infinite; transform-origin: 180px 180px; }
+    .ring-inner { animation: spinCW 9s linear infinite; transform-origin: 180px 180px; }
+    .gem-pulse  { animation: gemBeat 2.8s ease-in-out infinite; transform-origin: 180px 180px; }
+    @keyframes spinCW  { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spinCCW { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    @keyframes gemBeat { 0%, 100% { transform: scale(0.94); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+  </style>
+  <g clip-path="url(#clip-core)">
+    <rect width="360" height="360" fill="url(#bg-core)"/>
+    <rect x="-32" y="-32" width="424" height="424" fill="url(#grid-core)" class="grid-drift-core"/>
+    <ellipse cx="79" cy="162" rx="93" ry="198" fill="url(#cyanGlow-core)" class="orb-a-core"/>
+    <ellipse cx="280" cy="198" rx="93" ry="198" fill="url(#magGlow-core)" class="orb-b-core"/>
+    <rect x="0" y="0" width="360" height="3" fill="url(#neon-core)" class="scanline-core"/>
+  </g>
+  <rect x="1" y="1" width="358" height="358" rx="24" fill="none" stroke="url(#neon-core)" stroke-width="1.6" class="border-core"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
+  <path d="M 346 26 L 346 14 L 332 14" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 14 334 L 14 346 L 28 346" fill="none" stroke="#ff007f" stroke-width="2"/>
+  <path d="M 346 334 L 346 346 L 332 346" fill="none" stroke="#00f3ff" stroke-width="2"/>
+
+  <!-- Concentric Holographic Telemetry Rings -->
+  <circle cx="180" cy="180" r="126" fill="none" stroke="#00f3ff" stroke-width="1.8" stroke-dasharray="24 10 6 10" class="ring-outer"/>
+  <circle cx="180" cy="180" r="98" fill="none" stroke="#ff007f" stroke-width="2" stroke-dasharray="14 8" class="ring-mid"/>
+  <circle cx="180" cy="180" r="70" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="8 6" class="ring-inner"/>
+
+  <!-- Geometric Octahedron / Data Crystal Core -->
+  <g class="gem-pulse" filter="url(#glow-core)">
+    <polygon points="180,118 232,180 180,242 128,180" fill="#0d0a26" stroke="#00f3ff" stroke-width="2.5"/>
+    <polygon points="180,136 216,180 180,224 144,180" fill="url(#cyanMag-core)" opacity="0.35"/>
+    <line x1="180" y1="118" x2="180" y2="242" stroke="#ffffff" stroke-width="1.2" opacity="0.8"/>
+    <line x1="128" y1="180" x2="232" y2="180" stroke="#00f3ff" stroke-width="1.2" opacity="0.8"/>
+    <circle cx="180" cy="180" r="9" fill="#ffffff"/>
+  </g>
+
+  <!-- Data Nodes on Orbit -->
+  <circle cx="180" cy="54" r="5" fill="#00f3ff" class="pulse-core"/>
+  <circle cx="306" cy="180" r="5" fill="#ff007f" class="pulse-core"/>
+  <circle cx="180" cy="306" r="5" fill="#c084fc" class="pulse-core"/>
+  <circle cx="54" cy="180" r="5" fill="#00f3ff" class="pulse-core"/>
+
+  <text x="180" y="336" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" letter-spacing="2.5">
+    DATA ANALYTICS CORE // v2026
+  </text>
+</svg>
