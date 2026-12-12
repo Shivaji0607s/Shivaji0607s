@@ -59,11 +59,6 @@
 
 <br/><br/>
 
-<!-- Top Languages & Interactive Expandable Stack Breakdown -->
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Shivaji0607s&layout=compact&langs_count=8&bg_color=06040f&title_color=00f3ff&text_color=e2e8f0&border_color=a855f7" width="54%" alt="Most Used Languages"/>
-
-<br/><br/>
-
 <!-- SECTION 03 — FEATURED PYTHON & DATA PROJECTS -->
 <img src="assets/ch3-projects.svg" width="100%" alt="Section 03 — Featured Python & Data Projects"/>
 
@@ -82,27 +77,6 @@
 <img src="assets/next.svg" width="100%" alt="Upcoming Milestones: End-to-End EDA, Advanced SQL Analytics, and Machine Learning Foundations."/>
 
 <br/>
-
-<!-- Standalone Animated Data Analytics Core Emblem -->
-<a href="https://github.com/Shivaji0607s?tab=repositories">
-  <img src="assets/cyber-data-core.svg" width="230" alt="Data Analytics Core Emblem"/>
-</a>
-
-<br/>
-
-<!-- Activity Graph -->
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Shivaji0607s&bg_color=06040f&color=00f3ff&line=ff007f&point=ffffff&area=true&area_color=a855f7&hide_border=false&border_color=00f3ff" width="100%" alt="Contribution Activity Graph"/>
-
-<br/>
-
-<!-- Contribution Graph Snake (Platane/snk) -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shivaji0607s/Shivaji0607s/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Shivaji0607s/Shivaji0607s/output/github-contribution-grid-snake.svg" />
-  <img alt="Contribution Grid Snake Animation" src="https://raw.githubusercontent.com/Shivaji0607s/Shivaji0607s/output/github-contribution-grid-snake-dark.svg" width="100%" />
-</picture>
-
-<br/><br/>
 
 <!-- SECTION 05 — CONTACT & COLLABORATION -->
 <img src="assets/ch5-connect.svg" width="100%" alt="Section 05 — Contact & Collaboration"/>
