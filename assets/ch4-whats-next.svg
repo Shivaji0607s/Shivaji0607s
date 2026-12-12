@@ -1,131 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%" role="img" aria-label="Chapter 04: What&#39;s Next Roadmap">
   <defs>
-    <style>
-      .grid-drift-c4 {
-        animation: gridDrift-c4 16s linear infinite;
-      }
-      .scanline-c4 {
-        animation: scanMove-c4 5.8s ease-in-out infinite 0.9s;
-      }
-      .pulse-c4 {
-        animation: neonPulse-c4 5.8s ease-in-out infinite 0.9s;
-      }
-      .border-c4 {
-        animation: borderGlow-c4 5.8s ease-in-out infinite 0.9s;
-      }
-      .dash-c4 {
-        animation: dashFlow-c4 4s linear infinite;
-      }
-      .orb-a-c4 {
-        animation: orbFloatA-c4 11s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .orb-b-c4 {
-        animation: orbFloatB-c4 9.5s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-
-      @keyframes gridDrift-c4 {
-        0%   { transform: translate(0px, 0px); }
-        100% { transform: translate(32px, 32px); }
-      }
-      @keyframes scanMove-c4 {
-        0%   { transform: translateY(-20px); opacity: 0; }
-        15%  { opacity: 0.55; }
-        85%  { opacity: 0.55; }
-        100% { transform: translateY(84px); opacity: 0; }
-      }
-      @keyframes neonPulse-c4 {
-        0%, 100% { opacity: 0.45; }
-        50%      { opacity: 1; }
-      }
-      @keyframes borderGlow-c4 {
-        0%, 100% { stroke-opacity: 0.52; }
-        50%      { stroke-opacity: 1; }
-      }
-      @keyframes dashFlow-c4 {
-        0%   { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -120; }
-      }
-      @keyframes orbFloatA-c4 {
-        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
-        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
-      }
-      @keyframes orbFloatB-c4 {
-        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
-        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
-      }
-    </style>
-
-    <clipPath id="clip-c4">
-      <rect width="1200" height="64" rx="14"/>
-    </clipPath>
-
-    <linearGradient id="bg-c4" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06040f"/>
-      <stop offset="50%" stop-color="#0b0820"/>
-      <stop offset="100%" stop-color="#130829"/>
+    <linearGradient id="ch4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0D1629" />
+      <stop offset="100%" stop-color="#091C24" />
     </linearGradient>
 
-    <linearGradient id="neon-c4" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="ch4Stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.95" />
     </linearGradient>
 
-    <linearGradient id="cyanMag-c4" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="ch4Branch" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25" />
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.95" />
     </linearGradient>
 
-    <radialGradient id="cyanGlow-c4" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    <radialGradient id="ch4Glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="magGlow-c4" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
-      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
-    </radialGradient>
-
-    <pattern id="grid-c4" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    <pattern id="ch4Grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#334155" opacity="0.55" />
     </pattern>
 
-    <filter id="glow-c4" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="b1"/>
-      <feGaussianBlur stdDeviation="6.5" result="b2"/>
-      <feMerge>
-        <feMergeNode in="b2"/>
-        <feMergeNode in="b1"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <style>
+      .ch4-title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        fill: #F8FAFC;
+        letter-spacing: 0.5px;
+      }
+      .ch4-subtitle {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        fill: #94A3B8;
+      }
+      .ch4-tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #FBBF24;
+        letter-spacing: 1.3px;
+      }
+      .ch4-cyan {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #38BDF8;
+        letter-spacing: 1.3px;
+      }
+      .ch4-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #E2E8F0;
+      }
+      .ch4-dash {
+        stroke-dasharray: 16 10;
+        animation: ch4DashMove 3.2s linear infinite;
+      }
+      .ch4-node {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ch4Pulse 2.8s ease-in-out infinite;
+      }
+      .ch4-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ch4Orbit 26s linear infinite;
+      }
+      @keyframes ch4DashMove {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -52; }
+      }
+      @keyframes ch4Pulse {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.25); opacity: 1; }
+      }
+      @keyframes ch4Orbit {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    </style>
   </defs>
-  <g clip-path="url(#clip-c4)">
-    <rect width="1200" height="64" fill="url(#bg-c4)"/>
-    <rect x="-32" y="-32" width="1264" height="128" fill="url(#grid-c4)" class="grid-drift-c4"/>
-    <ellipse cx="264" cy="28" rx="312" ry="35" fill="url(#cyanGlow-c4)" class="orb-a-c4"/>
-    <ellipse cx="936" cy="35" rx="312" ry="35" fill="url(#magGlow-c4)" class="orb-b-c4"/>
-    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-c4)" class="scanline-c4"/>
+
+  
+  <rect width="900" height="240" rx="14" fill="url(#ch4Bg)" />
+  <rect width="900" height="240" rx="14" fill="url(#ch4Grid)" />
+  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#1E293B" stroke-width="1.2" />
+
+  
+  <circle cx="715" cy="120" r="105" fill="url(#ch4Glow)" />
+
+  <g class="ch4-ring">
+    <circle cx="715" cy="120" r="76" fill="none" stroke="url(#ch4Stroke)" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.8" />
+    <circle cx="791" cy="120" r="4.5" fill="#FBBF24" />
   </g>
-  <rect x="1" y="1" width="1198" height="62" rx="14" fill="none" stroke="url(#neon-c4)" stroke-width="1.6" class="border-c4"/>
-  <!-- Corner HUD brackets -->
-  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 14 38 L 14 50 L 28 50" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 1186 38 L 1186 50 L 1172 50" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <rect x="34" y="18" width="142" height="28" rx="6" fill="#0d0a26" stroke="#00f3ff" stroke-width="1.2"/>
-  <text x="105" y="37" text-anchor="middle" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="2">
-    SECTION 04
-  </text>
-  <text x="196" y="38" fill="#ffffff" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="3">
-    ROADMAP & CONTINUOUS LEARNING
-  </text>
-  <line x1="650" y1="32" x2="1150" y2="32" stroke="url(#neon-c4)" stroke-width="1.5" stroke-dasharray="10 6" class="dash-c4"/>
-  <circle cx="1154" cy="32" r="4.5" fill="#ff007f" class="pulse-c4"/>
+
+  <path d="M 445 120 C 525 120, 565 68, 665 68 L 845 68" fill="none" stroke="url(#ch4Branch)" stroke-width="2.2" class="ch4-dash" />
+  <path d="M 445 120 C 525 120, 565 172, 665 172 L 845 172" fill="none" stroke="url(#ch4Branch)" stroke-width="2.2" class="ch4-dash" />
+  <line x1="445" y1="120" x2="845" y2="120" stroke="#38BDF8" stroke-width="1.6" opacity="0.45" class="ch4-dash" />
+
+  <circle cx="445" cy="120" r="9" fill="#0F172A" stroke="#FBBF24" stroke-width="2.4" class="ch4-node" />
+  <circle cx="445" cy="120" r="3.8" fill="#38BDF8" />
+  <circle cx="665" cy="68" r="4.5" fill="#38BDF8" />
+  <circle cx="715" cy="120" r="5" fill="#FBBF24" />
+  <circle cx="665" cy="172" r="4.5" fill="#A855F7" />
+
+  
+  <rect x="36" y="32" width="194" height="26" rx="6" fill="#0F172A" stroke="#FBBF24" stroke-width="1" />
+  <text x="133" y="49" text-anchor="middle" class="ch4-tag">CHAPTER 04 // WHAT'S NEXT</text>
+
+  
+  <text x="36" y="98" class="ch4-title">Future Horizons &amp; Roadmap</text>
+  <text x="36" y="130" class="ch4-subtitle">Scaling engineering craft across AI systems, workflows, and knowledge sharing.</text>
+
+  
+  <g transform="translate(36, 156)">
+    <rect x="0" y="0" width="90" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="45" y="17" text-anchor="middle" class="ch4-pill">MLOps</text>
+
+    <rect x="100" y="0" width="132" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="166" y="17" text-anchor="middle" class="ch4-pill">LoRA &amp; PEFT</text>
+
+    <rect x="242" y="0" width="132" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="308" y="17" text-anchor="middle" class="ch4-pill">Multimodal AI</text>
+
+    <rect x="384" y="0" width="114" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="441" y="17" text-anchor="middle" class="ch4-pill">Teaching</text>
+  </g>
+
+  <text x="36" y="212" class="ch4-cyan">NEXT TIMELINE // BUILDING, FINE-TUNING &amp; MENTORING</text>
 </svg>
