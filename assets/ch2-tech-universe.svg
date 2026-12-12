@@ -1,131 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%" role="img" aria-label="Chapter 02: Tech Universe and Arsenal">
   <defs>
-    <style>
-      .grid-drift-c2 {
-        animation: gridDrift-c2 16s linear infinite;
-      }
-      .scanline-c2 {
-        animation: scanMove-c2 5.8s ease-in-out infinite 0.3s;
-      }
-      .pulse-c2 {
-        animation: neonPulse-c2 5.8s ease-in-out infinite 0.3s;
-      }
-      .border-c2 {
-        animation: borderGlow-c2 5.8s ease-in-out infinite 0.3s;
-      }
-      .dash-c2 {
-        animation: dashFlow-c2 4s linear infinite;
-      }
-      .orb-a-c2 {
-        animation: orbFloatA-c2 11s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .orb-b-c2 {
-        animation: orbFloatB-c2 9.5s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-
-      @keyframes gridDrift-c2 {
-        0%   { transform: translate(0px, 0px); }
-        100% { transform: translate(32px, 32px); }
-      }
-      @keyframes scanMove-c2 {
-        0%   { transform: translateY(-20px); opacity: 0; }
-        15%  { opacity: 0.55; }
-        85%  { opacity: 0.55; }
-        100% { transform: translateY(84px); opacity: 0; }
-      }
-      @keyframes neonPulse-c2 {
-        0%, 100% { opacity: 0.45; }
-        50%      { opacity: 1; }
-      }
-      @keyframes borderGlow-c2 {
-        0%, 100% { stroke-opacity: 0.52; }
-        50%      { stroke-opacity: 1; }
-      }
-      @keyframes dashFlow-c2 {
-        0%   { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -120; }
-      }
-      @keyframes orbFloatA-c2 {
-        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
-        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
-      }
-      @keyframes orbFloatB-c2 {
-        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
-        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
-      }
-    </style>
-
-    <clipPath id="clip-c2">
-      <rect width="1200" height="64" rx="14"/>
-    </clipPath>
-
-    <linearGradient id="bg-c2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06040f"/>
-      <stop offset="50%" stop-color="#0b0820"/>
-      <stop offset="100%" stop-color="#130829"/>
+    <linearGradient id="ch2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0D1629" />
+      <stop offset="100%" stop-color="#091C24" />
     </linearGradient>
 
-    <linearGradient id="neon-c2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85" />
     </linearGradient>
 
-    <linearGradient id="cyanMag-c2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="branchLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.95" />
     </linearGradient>
 
-    <radialGradient id="cyanGlow-c2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#A855F7" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="magGlow-c2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
-      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
-    </radialGradient>
-
-    <pattern id="grid-c2" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    <pattern id="ch2Grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#334155" opacity="0.55" />
     </pattern>
 
-    <filter id="glow-c2" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="b1"/>
-      <feGaussianBlur stdDeviation="6.5" result="b2"/>
-      <feMerge>
-        <feMergeNode in="b2"/>
-        <feMergeNode in="b1"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <style>
+      .ch2-title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        fill: #F8FAFC;
+        letter-spacing: 0.5px;
+      }
+      .ch2-subtitle {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        fill: #94A3B8;
+      }
+      .ch2-tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #38BDF8;
+        letter-spacing: 1.4px;
+      }
+      .ch2-pill-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #E2E8F0;
+      }
+      .orbit-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinSlow 24s linear infinite;
+      }
+      .orbit-spin-rev {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinReverse 32s linear infinite;
+      }
+      .branch-dash {
+        stroke-dasharray: 16 10;
+        animation: dashMove 3s linear infinite;
+      }
+      .node-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseNode 2.8s ease-in-out infinite;
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -52; }
+      }
+      @keyframes pulseNode {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.25); opacity: 1; }
+      }
+    </style>
   </defs>
-  <g clip-path="url(#clip-c2)">
-    <rect width="1200" height="64" fill="url(#bg-c2)"/>
-    <rect x="-32" y="-32" width="1264" height="128" fill="url(#grid-c2)" class="grid-drift-c2"/>
-    <ellipse cx="264" cy="28" rx="312" ry="35" fill="url(#cyanGlow-c2)" class="orb-a-c2"/>
-    <ellipse cx="936" cy="35" rx="312" ry="35" fill="url(#magGlow-c2)" class="orb-b-c2"/>
-    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-c2)" class="scanline-c2"/>
+
+  
+  <rect width="900" height="240" rx="14" fill="url(#ch2Bg)" />
+  <rect width="900" height="240" rx="14" fill="url(#ch2Grid)" />
+  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#1E293B" stroke-width="1.2" />
+
+  
+  <circle cx="715" cy="120" r="105" fill="url(#coreGlow)" />
+
+  <g class="orbit-spin">
+    <ellipse cx="715" cy="120" rx="88" ry="38" fill="none" stroke="url(#orbitStroke)" stroke-width="1.6" stroke-dasharray="10 6" />
+    <circle cx="803" cy="120" r="5" fill="#38BDF8" />
   </g>
-  <rect x="1" y="1" width="1198" height="62" rx="14" fill="none" stroke="url(#neon-c2)" stroke-width="1.6" class="border-c2"/>
-  <!-- Corner HUD brackets -->
-  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 14 38 L 14 50 L 28 50" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 1186 38 L 1186 50 L 1172 50" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <rect x="34" y="18" width="142" height="28" rx="6" fill="#0d0a26" stroke="#00f3ff" stroke-width="1.2"/>
-  <text x="105" y="37" text-anchor="middle" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="2">
-    SECTION 02
-  </text>
-  <text x="196" y="38" fill="#ffffff" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="3">
-    TECHNICAL STACK & CORE TOOLKIT
-  </text>
-  <line x1="650" y1="32" x2="1150" y2="32" stroke="url(#neon-c2)" stroke-width="1.5" stroke-dasharray="10 6" class="dash-c2"/>
-  <circle cx="1154" cy="32" r="4.5" fill="#ff007f" class="pulse-c2"/>
+
+  <g class="orbit-spin-rev">
+    <ellipse cx="715" cy="120" rx="64" ry="86" fill="none" stroke="url(#orbitStroke)" stroke-width="1.4" opacity="0.75" />
+    <circle cx="715" cy="34" r="4.5" fill="#FBBF24" />
+  </g>
+
+  
+  <path d="M 415 120 C 495 120, 540 72, 635 72 L 715 120 L 845 120" fill="none" stroke="url(#branchLine)" stroke-width="2.2" class="branch-dash" />
+  <path d="M 455 120 C 525 120, 565 172, 650 172 L 715 120" fill="none" stroke="url(#branchLine)" stroke-width="1.8" opacity="0.8" class="branch-dash" />
+
+  <circle cx="715" cy="120" r="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" class="node-pulse" />
+  <circle cx="715" cy="120" r="4" fill="#FBBF24" />
+  <circle cx="635" cy="72" r="4" fill="#38BDF8" />
+  <circle cx="650" cy="172" r="4" fill="#A855F7" />
+
+  
+  <rect x="36" y="32" width="184" height="26" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1" />
+  <text x="128" y="49" text-anchor="middle" class="ch2-tag">CHAPTER 02 // TECH UNIVERSE</text>
+
+  
+  <text x="36" y="98" class="ch2-title">Core Stack &amp; Engineering Arsenal</text>
+  <text x="36" y="130" class="ch2-subtitle">Languages, frameworks, databases, cloud tooling, and workflow automation.</text>
+
+  
+  <g transform="translate(36, 158)">
+    <rect x="0" y="0" width="94" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="47" y="17" text-anchor="middle" class="ch2-pill-text">Web &amp; UI</text>
+
+    <rect x="104" y="0" width="114" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="161" y="17" text-anchor="middle" class="ch2-pill-text">APIs &amp; Backend</text>
+
+    <rect x="228" y="0" width="124" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="290" y="17" text-anchor="middle" class="ch2-pill-text">Data &amp; Storage</text>
+
+    <rect x="362" y="0" width="128" height="26" rx="6" fill="#111827" stroke="#334155" />
+    <text x="426" y="17" text-anchor="middle" class="ch2-pill-text">Git &amp; Automation</text>
+  </g>
+
+  <text x="36" y="212" class="ch2-tag">MODULAR ARCHITECTURE // CONTINUOUSLY EXPANDING</text>
 </svg>
