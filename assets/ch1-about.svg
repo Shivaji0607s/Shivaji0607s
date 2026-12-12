@@ -1,131 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%" role="img" aria-label="Chapter 01: About and Timeline">
   <defs>
-    <style>
-      .grid-drift-c1 {
-        animation: gridDrift-c1 16s linear infinite;
-      }
-      .scanline-c1 {
-        animation: scanMove-c1 5.8s ease-in-out infinite 0.0s;
-      }
-      .pulse-c1 {
-        animation: neonPulse-c1 5.8s ease-in-out infinite 0.0s;
-      }
-      .border-c1 {
-        animation: borderGlow-c1 5.8s ease-in-out infinite 0.0s;
-      }
-      .dash-c1 {
-        animation: dashFlow-c1 4s linear infinite;
-      }
-      .orb-a-c1 {
-        animation: orbFloatA-c1 11s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .orb-b-c1 {
-        animation: orbFloatB-c1 9.5s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-
-      @keyframes gridDrift-c1 {
-        0%   { transform: translate(0px, 0px); }
-        100% { transform: translate(32px, 32px); }
-      }
-      @keyframes scanMove-c1 {
-        0%   { transform: translateY(-20px); opacity: 0; }
-        15%  { opacity: 0.55; }
-        85%  { opacity: 0.55; }
-        100% { transform: translateY(84px); opacity: 0; }
-      }
-      @keyframes neonPulse-c1 {
-        0%, 100% { opacity: 0.45; }
-        50%      { opacity: 1; }
-      }
-      @keyframes borderGlow-c1 {
-        0%, 100% { stroke-opacity: 0.52; }
-        50%      { stroke-opacity: 1; }
-      }
-      @keyframes dashFlow-c1 {
-        0%   { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -120; }
-      }
-      @keyframes orbFloatA-c1 {
-        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
-        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
-      }
-      @keyframes orbFloatB-c1 {
-        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
-        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
-      }
-    </style>
-
-    <clipPath id="clip-c1">
-      <rect width="1200" height="64" rx="14"/>
-    </clipPath>
-
-    <linearGradient id="bg-c1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06040f"/>
-      <stop offset="50%" stop-color="#0b0820"/>
-      <stop offset="100%" stop-color="#130829"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#07131A" />
     </linearGradient>
 
-    <linearGradient id="neon-c1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="branchGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85" />
     </linearGradient>
 
-    <linearGradient id="cyanMag-c1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="lightningGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.2" />
     </linearGradient>
 
-    <radialGradient id="cyanGlow-c1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    <radialGradient id="smokeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="magGlow-c1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
-      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
-    </radialGradient>
-
-    <pattern id="grid-c1" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    <pattern id="gridPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.55" />
     </pattern>
 
-    <filter id="glow-c1" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="b1"/>
-      <feGaussianBlur stdDeviation="6.5" result="b2"/>
-      <feMerge>
-        <feMergeNode in="b2"/>
-        <feMergeNode in="b1"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <style>
+      .title-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        fill: #F8FAFC;
+        letter-spacing: 0.6px;
+      }
+      .subtitle-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        fill: #94A3B8;
+        letter-spacing: 0.3px;
+      }
+      .tag-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #FBBF24;
+        letter-spacing: 1.4px;
+      }
+      .branch-flow {
+        stroke-dasharray: 18 10;
+        animation: branchPulse 3.2s linear infinite;
+      }
+      .smoke-drift {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: smokeFloat 6s ease-in-out infinite;
+      }
+      .bolt-flash {
+        animation: boltPulse 3.6s ease-in-out infinite;
+      }
+      @keyframes branchPulse {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -56; }
+      }
+      @keyframes smokeFloat {
+        0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.65; }
+        50% { transform: translate(10px, -6px) scale(1.08); opacity: 0.95; }
+      }
+      @keyframes boltPulse {
+        0%, 82%, 100% { opacity: 0.25; }
+        85%, 90% { opacity: 1; }
+        87% { opacity: 0.45; }
+      }
+    </style>
   </defs>
-  <g clip-path="url(#clip-c1)">
-    <rect width="1200" height="64" fill="url(#bg-c1)"/>
-    <rect x="-32" y="-32" width="1264" height="128" fill="url(#grid-c1)" class="grid-drift-c1"/>
-    <ellipse cx="264" cy="28" rx="312" ry="35" fill="url(#cyanGlow-c1)" class="orb-a-c1"/>
-    <ellipse cx="936" cy="35" rx="312" ry="35" fill="url(#magGlow-c1)" class="orb-b-c1"/>
-    <rect x="0" y="0" width="1200" height="3" fill="url(#neon-c1)" class="scanline-c1"/>
-  </g>
-  <rect x="1" y="1" width="1198" height="62" rx="14" fill="none" stroke="url(#neon-c1)" stroke-width="1.6" class="border-c1"/>
-  <!-- Corner HUD brackets -->
-  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <path d="M 1186 26 L 1186 14 L 1172 14" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 14 38 L 14 50 L 28 50" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 1186 38 L 1186 50 L 1172 50" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <rect x="34" y="18" width="142" height="28" rx="6" fill="#0d0a26" stroke="#00f3ff" stroke-width="1.2"/>
-  <text x="105" y="37" text-anchor="middle" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="2">
-    SECTION 01
-  </text>
-  <text x="196" y="38" fill="#ffffff" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="3">
-    ABOUT & PROFESSIONAL PROFILE
-  </text>
-  <line x1="650" y1="32" x2="1150" y2="32" stroke="url(#neon-c1)" stroke-width="1.5" stroke-dasharray="10 6" class="dash-c1"/>
-  <circle cx="1154" cy="32" r="4.5" fill="#ff007f" class="pulse-c1"/>
+
+  
+  <rect width="900" height="240" rx="14" fill="url(#bgGrad)" />
+  <rect width="900" height="240" rx="14" fill="url(#gridPattern)" />
+
+  
+  <ellipse cx="710" cy="120" rx="170" ry="85" fill="url(#smokeGlow)" class="smoke-drift" />
+  <ellipse cx="520" cy="55" rx="120" ry="45" fill="#F59E0B" opacity="0.06" class="smoke-drift" />
+
+  
+  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#334155" stroke-width="1.2" opacity="0.7" />
+
+  
+  <line x1="360" y1="120" x2="855" y2="120" stroke="#38BDF8" stroke-width="2" opacity="0.45" />
+  <path d="M 430 120 C 495 120, 520 62, 605 62 L 850 62" fill="none" stroke="url(#branchGold)" stroke-width="2.4" class="branch-flow" />
+  <path d="M 470 120 C 545 120, 575 178, 665 178 L 850 178" fill="none" stroke="url(#branchGold)" stroke-width="2.4" class="branch-flow" />
+
+  
+  <circle cx="430" cy="120" r="5" fill="#FBBF24" />
+  <circle cx="470" cy="120" r="4.5" fill="#38BDF8" />
+  <circle cx="605" cy="62" r="4" fill="#FBBF24" />
+  <circle cx="665" cy="178" r="4" fill="#38BDF8" />
+
+  
+  <polyline points="735,28 718,76 742,76 722,126" fill="none" stroke="url(#lightningGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="bolt-flash" />
+
+  
+  <rect x="36" y="34" width="156" height="26" rx="6" fill="#1E293B" stroke="#F59E0B" stroke-width="1" opacity="0.92" />
+  <text x="114" y="51" text-anchor="middle" class="tag-text">CHAPTER 01 // ABOUT</text>
+
+  
+  <text x="36" y="102" class="title-text">Architecting &amp; Building</text>
+  <text x="36" y="136" class="title-text">Across Timelines</text>
+  <text x="36" y="172" class="subtitle-text">Full-stack systems, interactive interfaces, and practical software engineering.</text>
+
+  
+  <text x="36" y="206" class="tag-text">STATUS: ACTIVE BUILD // READY FOR OPPORTUNITIES</text>
 </svg>
