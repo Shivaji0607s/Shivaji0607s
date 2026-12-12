@@ -70,7 +70,6 @@
 <br/>
 <a href="https://github.com/Shivaji0607s?tab=repositories"><img src="assets/proj-lab.svg" width="49%" alt="Data Analytics & SQL Lab — more experiments in progress. Explore all repositories."/></a>
 
-<br/><br/>
 
 <!-- SECTION 04 — ROADMAP & CONTRIBUTION ANALYTICS -->
 <img src="assets/ch4-whats-next.svg" width="100%" alt="Section 04 — Roadmap & Continuous Learning"/>
