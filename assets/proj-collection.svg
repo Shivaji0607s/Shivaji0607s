@@ -1,143 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 205" width="585" height="205">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%" role="img" aria-label="Collection-Manipulator: Interactive Python CLI utility for managing student records across Lists, Tuples, Sets and Dicts">
   <defs>
-    <style>
-      .grid-drift-p1 {
-        animation: gridDrift-p1 16s linear infinite;
-      }
-      .scanline-p1 {
-        animation: scanMove-p1 5.5s ease-in-out infinite 0.2s;
-      }
-      .pulse-p1 {
-        animation: neonPulse-p1 5.5s ease-in-out infinite 0.2s;
-      }
-      .border-p1 {
-        animation: borderGlow-p1 5.5s ease-in-out infinite 0.2s;
-      }
-      .dash-p1 {
-        animation: dashFlow-p1 4s linear infinite;
-      }
-      .orb-a-p1 {
-        animation: orbFloatA-p1 11s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .orb-b-p1 {
-        animation: orbFloatB-p1 9.5s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-
-      @keyframes gridDrift-p1 {
-        0%   { transform: translate(0px, 0px); }
-        100% { transform: translate(32px, 32px); }
-      }
-      @keyframes scanMove-p1 {
-        0%   { transform: translateY(-20px); opacity: 0; }
-        15%  { opacity: 0.55; }
-        85%  { opacity: 0.55; }
-        100% { transform: translateY(225px); opacity: 0; }
-      }
-      @keyframes neonPulse-p1 {
-        0%, 100% { opacity: 0.45; }
-        50%      { opacity: 1; }
-      }
-      @keyframes borderGlow-p1 {
-        0%, 100% { stroke-opacity: 0.52; }
-        50%      { stroke-opacity: 1; }
-      }
-      @keyframes dashFlow-p1 {
-        0%   { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -120; }
-      }
-      @keyframes orbFloatA-p1 {
-        0%, 100% { transform: translate(-18px, 6px) scale(0.96); opacity: 0.28; }
-        50%      { transform: translate(24px, -8px) scale(1.06); opacity: 0.52; }
-      }
-      @keyframes orbFloatB-p1 {
-        0%, 100% { transform: translate(20px, -6px) scale(1.04); opacity: 0.24; }
-        50%      { transform: translate(-22px, 8px) scale(0.95); opacity: 0.48; }
-      }
-    </style>
-
-    <clipPath id="clip-p1">
-      <rect width="585" height="205" rx="14"/>
-    </clipPath>
-
-    <linearGradient id="bg-p1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06040f"/>
-      <stop offset="50%" stop-color="#0b0820"/>
-      <stop offset="100%" stop-color="#130829"/>
+    <linearGradient id="cmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0D1629" />
+      <stop offset="100%" stop-color="#091C24" />
     </linearGradient>
 
-    <linearGradient id="neon-p1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="cmStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.9" />
     </linearGradient>
 
-    <linearGradient id="cyanMag-p1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f3ff"/>
-      <stop offset="100%" stop-color="#ff007f"/>
+    <linearGradient id="cmBranch" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.95" />
     </linearGradient>
 
-    <radialGradient id="cyanGlow-p1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#00f3ff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
+    <radialGradient id="cmGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25" />
+      <stop offset="65%" stop-color="#A855F7" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="magGlow-p1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff007f" stop-opacity="0.30"/>
-      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#06040f" stop-opacity="0"/>
-    </radialGradient>
-
-    <pattern id="grid-p1" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.07" stroke-width="1"/>
+    <pattern id="cmGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#334155" opacity="0.55" />
     </pattern>
 
-    <filter id="glow-p1" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="b1"/>
-      <feGaussianBlur stdDeviation="6.5" result="b2"/>
-      <feMerge>
-        <feMergeNode in="b2"/>
-        <feMergeNode in="b1"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <style>
+      .cm-title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        fill: #F8FAFC;
+        letter-spacing: 0.4px;
+      }
+      .cm-subtitle {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        fill: #94A3B8;
+      }
+      .cm-tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #38BDF8;
+        letter-spacing: 1.3px;
+      }
+      .cm-gold {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #FBBF24;
+        letter-spacing: 1.1px;
+      }
+      .cm-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #E2E8F0;
+      }
+      .cm-flow {
+        stroke-dasharray: 16 10;
+        animation: cmDash 3s linear infinite;
+      }
+      .cm-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cmBeacon 2.8s ease-in-out infinite;
+      }
+      @keyframes cmDash {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -52; }
+      }
+      @keyframes cmBeacon {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.22); opacity: 1; }
+      }
+    </style>
   </defs>
-  <g clip-path="url(#clip-p1)">
-    <rect width="585" height="205" fill="url(#bg-p1)"/>
-    <rect x="-32" y="-32" width="649" height="269" fill="url(#grid-p1)" class="grid-drift-p1"/>
-    <ellipse cx="128" cy="92" rx="152" ry="112" fill="url(#cyanGlow-p1)" class="orb-a-p1"/>
-    <ellipse cx="456" cy="112" rx="152" ry="112" fill="url(#magGlow-p1)" class="orb-b-p1"/>
-    <rect x="0" y="0" width="585" height="3" fill="url(#neon-p1)" class="scanline-p1"/>
-  </g>
-  <rect x="1" y="1" width="583" height="203" rx="14" fill="none" stroke="url(#neon-p1)" stroke-width="1.6" class="border-p1"/>
-  <!-- Corner HUD brackets -->
-  <path d="M 14 26 L 14 14 L 28 14" fill="none" stroke="#00f3ff" stroke-width="2"/>
-  <path d="M 571 26 L 571 14 L 557 14" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 14 179 L 14 191 L 28 191" fill="none" stroke="#ff007f" stroke-width="2"/>
-  <path d="M 571 179 L 571 191 L 557 191" fill="none" stroke="#00f3ff" stroke-width="2"/>
 
-  <circle cx="32" cy="34" r="4.5" fill="#00f3ff" class="pulse-p1"/>
-  <text x="46" y="38" fill="#00f3ff" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" font-weight="700" letter-spacing="2">
-    MODULE 01  //  DATA STRUCTURES
-  </text>
+  
+  <rect width="900" height="240" rx="14" fill="url(#cmBg)" />
+  <rect width="900" height="240" rx="14" fill="url(#cmGrid)" />
+  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#1E293B" stroke-width="1.2" />
 
-  <text x="30" y="76" fill="#ffffff" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="0.5">
-    Collection-Manipulator
-  </text>
+  
+  <circle cx="715" cy="120" r="108" fill="url(#cmGlow)" />
 
-  <text x="30" y="110" fill="#cbd5e1" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">
-    Interactive Python CLI utility for managing student records
-  </text>
-  <text x="30" y="132" fill="#cbd5e1" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">
-    and structured CRUD workflows across Lists, Tuples, Sets & Dicts.
-  </text>
+  <path d="M 475 120 L 555 120" fill="none" stroke="url(#cmBranch)" stroke-width="2" class="cm-flow" />
+  <circle cx="475" cy="120" r="7" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2" class="cm-pulse" />
+  <circle cx="475" cy="120" r="3" fill="#FBBF24" />
 
-  <line x1="30" y1="156" x2="555" y2="156" stroke="url(#neon-p1)" stroke-width="1" stroke-dasharray="8 5" class="dash-p1"/>
-  <text x="30" y="180" fill="#94a3b8" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" letter-spacing="0.8">
-    Stack: Python • Lists • Tuples • Sets • Dictionaries
-  </text>
+  
+  <rect x="565" y="34" width="295" height="48" rx="8" fill="#111827" stroke="url(#cmStroke)" stroke-width="1.1" />
+  <rect x="577" y="46" width="38" height="24" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1" />
+  <text x="596" y="62" text-anchor="middle" class="cm-tag">LIST</text>
+  <text x="625" y="55" class="cm-pill">Ordered Student Records</text>
+  <text x="625" y="70" class="cm-pill">TUPLE · IMMUTABLE KEYS</text>
+
+  
+  <rect x="565" y="96" width="295" height="48" rx="8" fill="#111827" stroke="#334155" stroke-width="1.1" />
+  <rect x="577" y="108" width="38" height="24" rx="5" fill="#0F172A" stroke="#A855F7" stroke-width="1" />
+  <text x="596" y="124" text-anchor="middle" class="cm-tag">SET</text>
+  <text x="625" y="117" class="cm-pill">Unique IDs &amp; Subjects</text>
+  <text x="625" y="132" class="cm-pill">UNION · INTERSECTION</text>
+
+  
+  <rect x="565" y="158" width="295" height="48" rx="8" fill="#111827" stroke="#334155" stroke-width="1.1" />
+  <rect x="577" y="170" width="38" height="24" rx="5" fill="#0F172A" stroke="#FBBF24" stroke-width="1" />
+  <text x="596" y="186" text-anchor="middle" class="cm-gold">DICT</text>
+  <text x="625" y="179" class="cm-pill">Key-Value Lookup &amp; Grades</text>
+  <text x="625" y="194" class="cm-pill">INTERACTIVE PYTHON CLI</text>
+
+  
+  <rect x="36" y="32" width="215" height="26" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1" />
+  <text x="143" y="49" text-anchor="middle" class="cm-tag">PYTHON CLI // DATA VAULT</text>
+
+  
+  <text x="36" y="98" class="cm-title">Collection-Manipulator</text>
+  <text x="36" y="128" class="cm-subtitle">Interactive Python CLI utility for managing student records</text>
+  <text x="36" y="148" class="cm-subtitle">across Lists, Tuples, Sets &amp; Dicts.</text>
+
+  
+  <text x="36" y="196" class="cm-gold">STRUCTURED COLLECTIONS // CRUD, SEARCH &amp; ANALYTICS</text>
 </svg>
